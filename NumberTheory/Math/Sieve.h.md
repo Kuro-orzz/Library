@@ -108,8 +108,8 @@ data:
   timestamp: '2026-11-14 09:41:06+07:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - NumberTheory/Yosupo/Enumerate_primes.test.cpp
   - NumberTheory/Yosupo/Unit_test_math.test.cpp
+  - NumberTheory/Yosupo/Enumerate_primes.test.cpp
 documentation_of: NumberTheory/Math/Sieve.h
 layout: document
 redirect_from:

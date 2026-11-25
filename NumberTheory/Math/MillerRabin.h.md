@@ -101,16 +101,16 @@ data:
   isVerificationFile: false
   path: NumberTheory/Math/MillerRabin.h
   requiredBy:
-  - NumberTheory/Math/Pollard_rho.h
   - NumberTheory/Math/Primitive_root.h
+  - NumberTheory/Math/Pollard_rho.h
   - NumberTheory/Math/Divisors.h
   timestamp: '2026-11-14 09:23:40+07:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - NumberTheory/Yosupo/Unit_test_math.test.cpp
   - NumberTheory/Yosupo/Primality_test.test.cpp
   - NumberTheory/Yosupo/Factorize.test.cpp
   - NumberTheory/Yosupo/Primitive_root.test.cpp
-  - NumberTheory/Yosupo/Unit_test_math.test.cpp
 documentation_of: NumberTheory/Math/MillerRabin.h
 layout: document
 redirect_from:

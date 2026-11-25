@@ -108,22 +108,22 @@ data:
   isVerificationFile: false
   path: NumberTheory/Math/Binary_exponentiation.h
   requiredBy:
-  - NumberTheory/Math/Pollard_rho.h
-  - NumberTheory/Math/Combination_any_mod.h
-  - NumberTheory/Math/Primality_test.h
-  - NumberTheory/Math/Combination.h
   - NumberTheory/Math/Primitive_root.h
+  - NumberTheory/Math/Combination_any_mod.h
+  - NumberTheory/Math/Combination.h
+  - NumberTheory/Math/Primality_test.h
+  - NumberTheory/Math/Pollard_rho.h
   - NumberTheory/Math/MillerRabin.h
   - NumberTheory/Math/Divisors.h
   timestamp: '2026-11-14 09:23:40+07:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - NumberTheory/Yosupo/Primality_test.test.cpp
-  - NumberTheory/Yosupo/Binomial_coefficient_prime_mod.test.cpp
-  - NumberTheory/Yosupo/Factorize.test.cpp
-  - NumberTheory/Yosupo/Binomial_coefficient.test.cpp
-  - NumberTheory/Yosupo/Primitive_root.test.cpp
   - NumberTheory/Yosupo/Unit_test_math.test.cpp
+  - NumberTheory/Yosupo/Primality_test.test.cpp
+  - NumberTheory/Yosupo/Factorize.test.cpp
+  - NumberTheory/Yosupo/Primitive_root.test.cpp
+  - NumberTheory/Yosupo/Binomial_coefficient.test.cpp
+  - NumberTheory/Yosupo/Binomial_coefficient_prime_mod.test.cpp
   - NumberTheory/Aizu/aizu_ntl_1_b_power_mod.test.cpp
 documentation_of: NumberTheory/Math/Binary_exponentiation.h
 layout: document
