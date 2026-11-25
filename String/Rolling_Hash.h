@@ -10,12 +10,22 @@ public:
     Hash() {}
 
     Hash(const string &s) {
-        build(s);
+        build_string(s);
     }
 
-    void build(const string &s) {
+    Hash(const vector<int> &arr) {
+        build_array(arr);
+    }
+
+    void build_string(const string &s) {
         int n = s.size();
         h = hashStr(s, n);
+        p = calc_pow(n);
+    }
+
+    void build_array(const vector<int> &arr) {
+        int n = arr.size();
+        h = hashArr(arr, n);
         p = calc_pow(n);
     }
 
@@ -30,6 +40,14 @@ private:
         for (int i = 1; i <= n; i++) {
             int c = s[i - 1] - 'a' + 1;
             hash[i] = (1ll * hash[i-1] * base + c) % mod;
+        }
+        return hash;
+    }
+
+    vector<T> hashArr(const vector<int> &nums, int n) {
+        vector<T> hash(n + 1);
+        for (int i = 1; i <= n; i++) {
+            hash[i] = (1ll * hash[i-1] * base + nums[i-1]) % mod;
         }
         return hash;
     }
