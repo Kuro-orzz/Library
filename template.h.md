@@ -111,14 +111,20 @@ data:
     path: Graph/Shortest_path/Bellman_ford.h
     title: Graph/Shortest_path/Bellman_ford.h
   - icon: ':warning:'
-    path: Graph/Shortest_path/Bfs_0-1.cpp
-    title: Graph/Shortest_path/Bfs_0-1.cpp
+    path: Graph/Shortest_path/Bfs_0-1.h
+    title: Graph/Shortest_path/Bfs_0-1.h
   - icon: ':heavy_check_mark:'
     path: Graph/Shortest_path/Dijkstra.h
     title: Graph/Shortest_path/Dijkstra.h
   - icon: ':heavy_check_mark:'
     path: Graph/Shortest_path/Floyd_warshall.h
     title: Graph/Shortest_path/Floyd_warshall.h
+  - icon: ':x:'
+    path: Graph/Topological/bfs_topo.h
+    title: Graph/Topological/bfs_topo.h
+  - icon: ':heavy_check_mark:'
+    path: Graph/Topological/dfs_topo.h
+    title: Graph/Topological/dfs_topo.h
   - icon: ':warning:'
     path: Misc/Compress.h
     title: Misc/Compress.h
@@ -312,6 +318,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
     title: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
+  - icon: ':x:'
+    path: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
+    title: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: Graph/Aizu/aizu_grl_4_a_cycle_detection2.test.cpp
+    title: Graph/Aizu/aizu_grl_4_a_cycle_detection2.test.cpp
   - icon: ':heavy_check_mark:'
     path: Graph/Aizu/aizu_grl_6_a_maximum_flow.test.cpp
     title: Graph/Aizu/aizu_grl_6_a_maximum_flow.test.cpp
@@ -396,9 +408,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: Tree/Yosupo/Vertex_add_subtree_sum.test.cpp
     title: Tree/Yosupo/Vertex_add_subtree_sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: h
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links: []
   bundledCode: "#line 2 \"template.h\"\n\r\n#include <bits/stdc++.h>\r\nusing namespace\
@@ -465,9 +477,11 @@ data:
   - Dp/DAG.h
   - Dp/LCS.h
   - Graph/Shortest_path/Dijkstra.h
-  - Graph/Shortest_path/Bfs_0-1.cpp
+  - Graph/Shortest_path/Bfs_0-1.h
   - Graph/Shortest_path/Bellman_ford.h
   - Graph/Shortest_path/Floyd_warshall.h
+  - Graph/Topological/bfs_topo.h
+  - Graph/Topological/dfs_topo.h
   - Graph/Mst/Prim.h
   - Graph/Mst/Kruskal.h
   - Misc/ModInt.h
@@ -508,7 +522,7 @@ data:
   - String/Problem/Rolling_Hash2.cpp
   - String/Problem/Kmp.cpp
   timestamp: '2026-10-13 05:42:39+07:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - Big_Integer/Yosupo/Unit_test_math.test.cpp
   - Big_Integer/Yosupo/Addition_of_Big_Integers.test.cpp
@@ -541,8 +555,10 @@ data:
   - Graph/Aizu/aizu_grl_6_a_maximum_flow2.test.cpp
   - Graph/Aizu/aizu_grl_1_b_negative_cycle.test.cpp
   - Graph/Aizu/aizu_grl_1_c_floyd_warshall.test.cpp
+  - Graph/Aizu/aizu_grl_4_a_cycle_detection2.test.cpp
   - Graph/Aizu/aizu_grl_6_a_maximum_flow.test.cpp
   - Graph/Aizu/aizu_grl_1_a_dijkstra.test.cpp
+  - Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
   - NumberTheory/Yosupo/Counting_primes.test.cpp
   - NumberTheory/Yosupo/Unit_test_math.test.cpp
   - NumberTheory/Yosupo/Primality_test.test.cpp

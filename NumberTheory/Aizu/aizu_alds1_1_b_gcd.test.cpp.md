@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: NumberTheory/Math/Misc.h
     title: NumberTheory/Math/Misc.h
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template.h
     title: template.h
   _extendedRequiredBy: []

@@ -147,14 +147,22 @@ data:
       path: Graph/Shortest_path/Bellman_ford.h
       title: Graph/Shortest_path/Bellman_ford.h
     - icon: ':warning:'
-      path: Graph/Shortest_path/Bfs_0-1.cpp
-      title: Graph/Shortest_path/Bfs_0-1.cpp
+      path: Graph/Shortest_path/Bfs_0-1.h
+      title: Graph/Shortest_path/Bfs_0-1.h
     - icon: ':heavy_check_mark:'
       path: Graph/Shortest_path/Dijkstra.h
       title: Graph/Shortest_path/Dijkstra.h
     - icon: ':heavy_check_mark:'
       path: Graph/Shortest_path/Floyd_warshall.h
       title: Graph/Shortest_path/Floyd_warshall.h
+  - name: Graph/Topological
+    pages:
+    - icon: ':x:'
+      path: Graph/Topological/bfs_topo.h
+      title: Graph/Topological/bfs_topo.h
+    - icon: ':heavy_check_mark:'
+      path: Graph/Topological/dfs_topo.h
+      title: Graph/Topological/dfs_topo.h
   - name: Misc
     pages:
     - icon: ':warning:'
@@ -285,7 +293,7 @@ data:
     - icon: ':warning:'
       path: setup.py
       title: setup.py
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: template.h
       title: template.h
     - icon: ':warning:'
@@ -383,6 +391,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
       title: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
+    - icon: ':x:'
+      path: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
+      title: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: Graph/Aizu/aizu_grl_4_a_cycle_detection2.test.cpp
+      title: Graph/Aizu/aizu_grl_4_a_cycle_detection2.test.cpp
     - icon: ':heavy_check_mark:'
       path: Graph/Aizu/aizu_grl_6_a_maximum_flow.test.cpp
       title: Graph/Aizu/aizu_grl_6_a_maximum_flow.test.cpp

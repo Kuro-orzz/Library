@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: template.h
     title: template.h
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false
-  _pathExtension: cpp
+  _pathExtension: h
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
@@ -23,7 +23,7 @@ data:
     .out\", \"w\", stdout);\r\n    // }\r\n    ios_base::sync_with_stdio(false);cin.tie(NULL);\r\
     \n    // cin.exceptions(cin.failbit);\r\n    // int t; cin >> t;\r\n    // while(t--)\r\
     \n        solve();\r\n    cerr << \"\\nTime run: \" << 1000 * clock() / CLOCKS_PER_SEC\
-    \ << \"ms\" << '\\n';\r\n    return 0;\r\n}\n#line 2 \"Graph/Shortest_path/Bfs_0-1.cpp\"\
+    \ << \"ms\" << '\\n';\r\n    return 0;\r\n}\n#line 2 \"Graph/Shortest_path/Bfs_0-1.h\"\
     \n\r\n// Graph\r\nint bfs01(int s, int n, vector<vector<pii>> &g) {\r\n    vector<int>\
     \ d(n+1, INT_MAX);\r\n    deque<int> q; \r\n    q.push_front(s); \r\n    d[s]\
     \ = 0;\r\n    while (!q.empty()){\r\n        int u = q.front(); q.pop_front();\r\
@@ -68,15 +68,15 @@ data:
   dependsOn:
   - template.h
   isVerificationFile: false
-  path: Graph/Shortest_path/Bfs_0-1.cpp
+  path: Graph/Shortest_path/Bfs_0-1.h
   requiredBy: []
-  timestamp: '2026-10-13 05:42:39+07:00'
+  timestamp: '2026-12-04 10:25:00+07:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
-documentation_of: Graph/Shortest_path/Bfs_0-1.cpp
+documentation_of: Graph/Shortest_path/Bfs_0-1.h
 layout: document
 redirect_from:
-- /library/Graph/Shortest_path/Bfs_0-1.cpp
-- /library/Graph/Shortest_path/Bfs_0-1.cpp.html
-title: Graph/Shortest_path/Bfs_0-1.cpp
+- /library/Graph/Shortest_path/Bfs_0-1.h
+- /library/Graph/Shortest_path/Bfs_0-1.h.html
+title: Graph/Shortest_path/Bfs_0-1.h
 ---
