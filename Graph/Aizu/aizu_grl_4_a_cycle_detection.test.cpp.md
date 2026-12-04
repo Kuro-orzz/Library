@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Topological/bfs_topo.h
     title: Graph/Topological/bfs_topo.h
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: template.h
     title: template.h
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://onlinejudge.u-aizu.ac.jp/courses/library/5/GRL/4/GRL_4_A
@@ -40,23 +40,25 @@ data:
     \ q.push(v);\r\n        }\r\n    }\r\n    if (topo.size() != n) return {};\r\n\
     \    return topo;\r\n}\n#line 5 \"Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp\"\
     \n\r\nvoid solve() {\r\n    int n, m; cin >> n >> m;\r\n    vector<vector<int>>\
-    \ adj(n);\r\n    for (int i = 0; i < m; i++) {\r\n        int u, v; cin >> u >>\
-    \ v;\r\n        adj[u].push_back(v);\r\n    }\r\n    cout << (bfs_topo(n, adj).empty()\
-    \ ? 1 : 0) << '\\n';\r\n}\n"
+    \ adj(n);\r\n    vector<int> indeg(n, 0);\r\n    for (int i = 0; i < m; i++) {\r\
+    \n        int u, v; cin >> u >> v;\r\n        adj[u].push_back(v);\r\n       \
+    \ indeg[v]++;\r\n    }\r\n    cout << (bfs_topo(n, adj, indeg).empty() ? 1 : 0)\
+    \ << '\\n';\r\n}\n"
   code: "#define PROBLEM \"https://onlinejudge.u-aizu.ac.jp/courses/library/5/GRL/4/GRL_4_A\"\
     \r\n\r\n#include \"../../template.h\"\r\n#include \"../Topological/bfs_topo.h\"\
     \r\n\r\nvoid solve() {\r\n    int n, m; cin >> n >> m;\r\n    vector<vector<int>>\
-    \ adj(n);\r\n    for (int i = 0; i < m; i++) {\r\n        int u, v; cin >> u >>\
-    \ v;\r\n        adj[u].push_back(v);\r\n    }\r\n    cout << (bfs_topo(n, adj).empty()\
-    \ ? 1 : 0) << '\\n';\r\n}"
+    \ adj(n);\r\n    vector<int> indeg(n, 0);\r\n    for (int i = 0; i < m; i++) {\r\
+    \n        int u, v; cin >> u >> v;\r\n        adj[u].push_back(v);\r\n       \
+    \ indeg[v]++;\r\n    }\r\n    cout << (bfs_topo(n, adj, indeg).empty() ? 1 : 0)\
+    \ << '\\n';\r\n}"
   dependsOn:
   - template.h
   - Graph/Topological/bfs_topo.h
   isVerificationFile: true
   path: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 10:25:00+07:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-04 10:36:18+07:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
 layout: document

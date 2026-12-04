@@ -119,7 +119,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/Shortest_path/Floyd_warshall.h
     title: Graph/Shortest_path/Floyd_warshall.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Topological/bfs_topo.h
     title: Graph/Topological/bfs_topo.h
   - icon: ':heavy_check_mark:'
@@ -318,7 +318,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
     title: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
     title: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
   - icon: ':heavy_check_mark:'
@@ -408,9 +408,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: Tree/Yosupo/Vertex_add_subtree_sum.test.cpp
     title: Tree/Yosupo/Vertex_add_subtree_sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"template.h\"\n\r\n#include <bits/stdc++.h>\r\nusing namespace\
@@ -522,7 +522,7 @@ data:
   - String/Problem/Rolling_Hash2.cpp
   - String/Problem/Kmp.cpp
   timestamp: '2026-10-13 05:42:39+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - Big_Integer/Yosupo/Unit_test_math.test.cpp
   - Big_Integer/Yosupo/Addition_of_Big_Integers.test.cpp

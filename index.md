@@ -157,7 +157,7 @@ data:
       title: Graph/Shortest_path/Floyd_warshall.h
   - name: Graph/Topological
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Topological/bfs_topo.h
       title: Graph/Topological/bfs_topo.h
     - icon: ':heavy_check_mark:'
@@ -293,7 +293,7 @@ data:
     - icon: ':warning:'
       path: setup.py
       title: setup.py
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: template.h
       title: template.h
     - icon: ':warning:'
@@ -391,7 +391,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
       title: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
       title: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
     - icon: ':heavy_check_mark:'
