@@ -26,6 +26,7 @@
 "Graph/Aizu/aizu_grl_1_b_negative_cycle.test.cpp": "2026-10-13 05:42:39 +0700",
 "Graph/Aizu/aizu_grl_1_c_floyd_warshall.test.cpp": "2026-10-13 05:42:39 +0700",
 "Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp": "2026-10-13 05:42:39 +0700",
+"Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp": "2026-12-04 10:36:18 +0700",
 "Graph/Aizu/aizu_grl_4_a_cycle_detection2.test.cpp": "2026-12-04 10:25:00 +0700",
 "Graph/Aizu/aizu_grl_6_a_maximum_flow.test.cpp": "2026-10-16 23:54:24 +0700",
 "Graph/Aizu/aizu_grl_6_a_maximum_flow2.test.cpp": "2026-10-16 23:54:24 +0700",
