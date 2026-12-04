@@ -6,9 +6,11 @@
 void solve() {
     int n, m; cin >> n >> m;
     vector<vector<int>> adj(n);
+    vector<int> indeg(n, 0);
     for (int i = 0; i < m; i++) {
         int u, v; cin >> u >> v;
         adj[u].push_back(v);
+        indeg[v]++;
     }
-    cout << (bfs_topo(n, adj).empty() ? 1 : 0) << '\n';
+    cout << (bfs_topo(n, adj, indeg).empty() ? 1 : 0) << '\n';
 }
