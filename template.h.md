@@ -23,7 +23,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: DataStructure/DSU/Weighted_Dsu.h
     title: DataStructure/DSU/Weighted_Dsu.h
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/Fenwick/Fenwick.h
     title: DataStructure/Fenwick/Fenwick.h
   - icon: ':warning:'
@@ -224,16 +224,16 @@ data:
   - icon: ':heavy_check_mark:'
     path: String/Z_Function.h
     title: String/Z_Function.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Tree/EulerTour.h
     title: Tree/EulerTour.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Tree/Tree/BinaryLifting.h
     title: Tree/Tree/BinaryLifting.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Tree/Tree/Lca.h
     title: Tree/Tree/Lca.h
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Tree/Tree_diameter.h
     title: Tree/Tree_diameter.h
   _extendedVerifiedWith:
@@ -396,21 +396,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: String/Yosupo/Z_Algorithm.test.cpp
     title: String/Yosupo/Z_Algorithm.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Tree/Yosupo/Diameter_tree.test.cpp
     title: Tree/Yosupo/Diameter_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Tree/Yosupo/Jump_on_tree.test.cpp
     title: Tree/Yosupo/Jump_on_tree.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Tree/Yosupo/Lowest_common_ancestor.test.cpp
     title: Tree/Yosupo/Lowest_common_ancestor.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Tree/Yosupo/Vertex_add_subtree_sum.test.cpp
     title: Tree/Yosupo/Vertex_add_subtree_sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"template.h\"\n\n#include <bits/stdc++.h>\nusing namespace\
@@ -522,7 +522,7 @@ data:
   - String/Problem/Rolling_Hash2.cpp
   - String/Problem/Kmp.cpp
   timestamp: '2026-12-04 11:09:38+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - Big_Integer/Yosupo/Unit_test_math.test.cpp
   - Big_Integer/Yosupo/Addition_of_Big_Integers.test.cpp
