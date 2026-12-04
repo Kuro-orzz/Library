@@ -1,0 +1,9 @@
+# Mọi file văn bản: lưu trong git và checkout ra đều dùng LF, kể cả trên Windows
+* text=auto eol=lf
+
+# File nhị phân: không chuyển đổi
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
