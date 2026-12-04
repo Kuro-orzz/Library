@@ -6,12 +6,12 @@ data:
     title: template.h
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: String/Yosupo/Enumerate_Palindromes.test.cpp
     title: String/Yosupo/Enumerate_Palindromes.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"template.h\"\n\n#include <bits/stdc++.h>\nusing namespace\
@@ -60,7 +60,7 @@ data:
   path: String/Manacher.h
   requiredBy: []
   timestamp: '2026-12-04 11:09:38+07:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - String/Yosupo/Enumerate_Palindromes.test.cpp
 documentation_of: String/Manacher.h

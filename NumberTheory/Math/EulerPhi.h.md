@@ -30,12 +30,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: Big_Integer/Yosupo/Unit_test_math.test.cpp
     title: Big_Integer/Yosupo/Unit_test_math.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: NumberTheory/Aizu/aizu_ntl_1_d_euler_phi.test.cpp
     title: NumberTheory/Aizu/aizu_ntl_1_d_euler_phi.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"template.h\"\n\n#include <bits/stdc++.h>\nusing namespace\
@@ -93,7 +93,7 @@ data:
   requiredBy:
   - Big_Integer/BigInt_full.h
   timestamp: '2026-12-04 11:09:38+07:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - Big_Integer/Yosupo/Unit_test_math.test.cpp
   - Big_Integer/Aizu/Remainder_of_Big_Integers.test.cpp

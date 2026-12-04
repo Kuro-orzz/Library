@@ -6,12 +6,12 @@ data:
     title: template.h
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
     title: Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"template.h\"\n\n#include <bits/stdc++.h>\nusing namespace\
@@ -46,7 +46,7 @@ data:
   path: Graph/Topological/bfs_topo.h
   requiredBy: []
   timestamp: '2026-12-04 11:09:38+07:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - Graph/Aizu/aizu_grl_4_a_cycle_detection.test.cpp
 documentation_of: Graph/Topological/bfs_topo.h

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: NumberTheory/Math/EulerPhi.h
     title: NumberTheory/Math/EulerPhi.h
   - icon: ':question:'
