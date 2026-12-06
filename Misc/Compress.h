@@ -17,7 +17,7 @@ struct Compress {
         }
     }
 
-    int operator[] (const T &x) const { assert(compressed.count(x)); return compressed[x]; }
+    int operator[] (const T &x) const { assert(compressed.count(x)); return compressed.at(x); }
 
     T getDecomp(int i) const { return decompress[i]; }
 };
