@@ -29,7 +29,7 @@ data:
     \      vector<T> b = a;\n        sort(all(b));\n        unique(b);\n        for\
     \ (T x : b) {\n            compressed[x] = cnt++;\n            decompress.push_back(x);\n\
     \        }\n    }\n\n    int operator[] (const T &x) const { assert(compressed.count(x));\
-    \ return compressed[x]; }\n\n    T getDecomp(int i) const { return decompress[i];\
+    \ return compressed.at(x); }\n\n    T getDecomp(int i) const { return decompress[i];\
     \ }\n};\n"
   code: "#include \"../template.h\"\n\ntemplate <typename T>\nstruct Compress {\n\
     \    int cnt = 1;\n    map<T, int> compressed;\n    vector<T> decompress;\n\n\
@@ -37,14 +37,14 @@ data:
     \     vector<T> b = a;\n        sort(all(b));\n        unique(b);\n        for\
     \ (T x : b) {\n            compressed[x] = cnt++;\n            decompress.push_back(x);\n\
     \        }\n    }\n\n    int operator[] (const T &x) const { assert(compressed.count(x));\
-    \ return compressed[x]; }\n\n    T getDecomp(int i) const { return decompress[i];\
+    \ return compressed.at(x); }\n\n    T getDecomp(int i) const { return decompress[i];\
     \ }\n};"
   dependsOn:
   - template.h
   isVerificationFile: false
   path: Misc/Compress.h
   requiredBy: []
-  timestamp: '2026-12-04 11:09:38+07:00'
+  timestamp: '2026-12-06 14:32:44+07:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: Misc/Compress.h

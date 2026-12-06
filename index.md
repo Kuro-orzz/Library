@@ -122,6 +122,11 @@ data:
     - icon: ':warning:'
       path: Dp/LCS.h
       title: Dp/LCS.h
+  - name: Graph/Euler
+    pages:
+    - icon: ':warning:'
+      path: Graph/Euler/EulerPath.h
+      title: Graph/Euler/EulerPath.h
   - name: Graph/Flow
     pages:
     - icon: ':heavy_check_mark:'

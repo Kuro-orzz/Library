@@ -101,6 +101,9 @@ data:
   - icon: ':warning:'
     path: Dp/LCS.h
     title: Dp/LCS.h
+  - icon: ':warning:'
+    path: Graph/Euler/EulerPath.h
+    title: Graph/Euler/EulerPath.h
   - icon: ':heavy_check_mark:'
     path: Graph/Mst/Kruskal.h
     title: Graph/Mst/Kruskal.h
@@ -482,6 +485,7 @@ data:
   - Graph/Shortest_path/Floyd_warshall.h
   - Graph/Topological/bfs_topo.h
   - Graph/Topological/dfs_topo.h
+  - Graph/Euler/EulerPath.h
   - Graph/Mst/Prim.h
   - Graph/Mst/Kruskal.h
   - Misc/ModInt.h
