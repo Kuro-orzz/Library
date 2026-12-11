@@ -101,9 +101,9 @@ data:
   - icon: ':warning:'
     path: Dp/LCS.h
     title: Dp/LCS.h
-  - icon: ':warning:'
-    path: Graph/Euler/EulerPath.h
-    title: Graph/Euler/EulerPath.h
+  - icon: ':heavy_check_mark:'
+    path: Graph/Euler/EulerPathDirected.h
+    title: Graph/Euler/EulerPathDirected.h
   - icon: ':heavy_check_mark:'
     path: Graph/Mst/Kruskal.h
     title: Graph/Mst/Kruskal.h
@@ -337,6 +337,9 @@ data:
     path: Graph/Aizu/aizu_grl_6_b_minimum_cost_flow.test.cpp
     title: Graph/Aizu/aizu_grl_6_b_minimum_cost_flow.test.cpp
   - icon: ':heavy_check_mark:'
+    path: Graph/Yosupo/Eulerian_trail_directed.test.cpp
+    title: Graph/Yosupo/Eulerian_trail_directed.test.cpp
+  - icon: ':heavy_check_mark:'
     path: NumberTheory/Aizu/aizu_alds1_1_b_gcd.test.cpp
     title: NumberTheory/Aizu/aizu_alds1_1_b_gcd.test.cpp
   - icon: ':heavy_check_mark:'
@@ -485,7 +488,7 @@ data:
   - Graph/Shortest_path/Floyd_warshall.h
   - Graph/Topological/bfs_topo.h
   - Graph/Topological/dfs_topo.h
-  - Graph/Euler/EulerPath.h
+  - Graph/Euler/EulerPathDirected.h
   - Graph/Mst/Prim.h
   - Graph/Mst/Kruskal.h
   - Misc/ModInt.h
@@ -554,6 +557,7 @@ data:
   - DataStructure/Yosupo/Unionfind_with_potential.test.cpp
   - DataStructure/Yosupo/Static_RMQ.test.cpp
   - DataStructure/Aizu/aizu_dsl_1_b_weighted_dsu.test.cpp
+  - Graph/Yosupo/Eulerian_trail_directed.test.cpp
   - Graph/Aizu/aizu_grl_6_b_minimum_cost_flow.test.cpp
   - Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
   - Graph/Aizu/aizu_grl_6_a_maximum_flow2.test.cpp

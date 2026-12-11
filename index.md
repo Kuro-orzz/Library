@@ -124,9 +124,9 @@ data:
       title: Dp/LCS.h
   - name: Graph/Euler
     pages:
-    - icon: ':warning:'
-      path: Graph/Euler/EulerPath.h
-      title: Graph/Euler/EulerPath.h
+    - icon: ':heavy_check_mark:'
+      path: Graph/Euler/EulerPathDirected.h
+      title: Graph/Euler/EulerPathDirected.h
   - name: Graph/Flow
     pages:
     - icon: ':heavy_check_mark:'
@@ -411,6 +411,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: Graph/Aizu/aizu_grl_6_b_minimum_cost_flow.test.cpp
       title: Graph/Aizu/aizu_grl_6_b_minimum_cost_flow.test.cpp
+  - name: Graph/Yosupo
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: Graph/Yosupo/Eulerian_trail_directed.test.cpp
+      title: Graph/Yosupo/Eulerian_trail_directed.test.cpp
   - name: NumberTheory/Aizu
     pages:
     - icon: ':heavy_check_mark:'
