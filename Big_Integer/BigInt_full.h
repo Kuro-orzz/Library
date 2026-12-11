@@ -27,10 +27,10 @@ public:
 
     BigInt &operator = (int64_t val) {
         sign = val >= 0 ? 1 : -1;
-        val = llabs(val);
+        uint64_t u = val >= 0 ? (uint64_t)val : -(uint64_t)val;     // -LLONG_MIN tràn int64 => đổi sang unsigned trước
         digit.clear();
-        for (; val; val /= BASE) {
-            digit.push_back(val % BASE);
+        for (; u; u /= BASE) {
+            digit.push_back(u % BASE);
         }
         trim();
         return *this;
@@ -100,29 +100,28 @@ public:
     BigInt &operator *= (int64_t t) { return *this *= BigInt(t); }
     BigInt &operator /= (int64_t t) { 
         assert(t != 0); // not divided for 0
-        if (t < 0) {
+        __int128 d = t; // __int128: -t và rem * BASE không bị tràn
+        if (d < 0) {
             sign = -sign;
-            t = -t;
+            d = -d;
         }
-        int64_t rem = 0;
+        __int128 rem = 0;
         for (int i = (int)size() - 1; i >= 0; i--) {
-            int64_t cur = rem * BASE + (*this)[i];
-            (*this)[i] = uint32_t(cur / t);
-            rem = cur % t;
+            __int128 cur = rem * BASE + (*this)[i];
+            (*this)[i] = uint32_t(cur / d);
+            rem = cur % d;
         } 
         trim();
         return *this;
     }
     BigInt &operator %= (int64_t t) {
         assert(t != 0);
-        int64_t rem = 0;
+        __int128 d = t < 0 ? -(__int128)t : t, rem = 0;
         for (int i = (int)size() - 1; i >= 0; i--) {
-            int64_t cur = rem * BASE + (*this)[i];
-            rem = cur % t;
+            rem = (rem * BASE + (*this)[i]) % d;
         }
-        if (rem < 0) rem += llabs(t);
         int s = sign;
-        *this = rem;
+        *this = (int64_t)rem;
         if (!isZero()) sign = s;
         return *this;
     }
@@ -312,24 +311,24 @@ public:
 
     // ------------------- Binary Exponentiation -----------------
     friend BigInt pow(const BigInt &a, const BigInt &b, ll mod) {
-        auto reduce = [&](ll m) {                       // *this mod m, không copy
-            return [&, m](const BigInt &x) {
-                ll r = 0;
-                for (int i = (int)x.size() - 1; i >= 0; i--) r = (r * BASE + x[i]) % m;
-                return r;
-            };
+        assert(mod >= 1 && b >= 0);
+        auto reduce = [](const BigInt &x, ll m) {                       // |x| mod m, không copy
+            __int128 r = 0;
+            for (int i = (int)x.size() - 1; i >= 0; i--) r = (r * BASE + x[i]) % m;
+            return (ll)r;
         };
-        ll x = reduce(mod)(a) , e;
+        ll x = reduce(a, mod), e = 0;
+        if (a.sign < 0 && x) x = mod - x;
         if (b.isZero()) return BigInt(1 % mod);
-        if (b.size() > 1 || b[0] >= 32) {
+        if (b >= 64) {
             ll ph = eulerPhi(mod);
-            e = reduce(ph)(b) + ph;
+            e = reduce(b, ph) + ph;
         } else {
-            e = b[0];
+            for (int i = (int)b.size() - 1; i >= 0; i--) e = e * BASE + b[i];
         }
         ll res = 1 % mod;
-        for (; e; e >>= 1, x = x * x % mod) {
-            if (e & 1) res = res * x % mod;
+        for (; e; e >>= 1, x = (ll)((__int128)x * x % mod)) {
+            if (e & 1) res = (ll)((__int128)res * x % mod);
         }
         return BigInt(res);
     }
@@ -337,6 +336,7 @@ public:
     // only support b >= 0, if b < 0 need to implement modulo inverse
     friend BigInt pow(const BigInt &a, const BigInt &b, const BigInt &mod) {
         BigInt x = a % mod, res = BigInt(1) % mod;
+        if (x < 0) x += mod;
         auto pw = [&](BigInt t, uint32_t e) {           // t^e mod `mod`
             BigInt r = BigInt(1) % mod;
             while (e) {
@@ -380,7 +380,7 @@ public:
         }
 
         int n = a.size();
-        int firstDigit = (int) sqrt((double) a[n - 1] * BASE + a[n - 2]);
+        int firstDigit = (int) min<ll>(BASE - 1, (ll) sqrt((double) a[n - 1] * BASE + a[n - 2]));
         int norm = BASE / (firstDigit + 1);
         a = a * norm * norm;
         while (a.digit.empty() || a.size() % 2 == 1) {
@@ -388,19 +388,25 @@ public:
         }
 
         BigInt r = 1ll * a[n - 1] * BASE + a[n - 2];
-        firstDigit = (int) sqrt((double) a[n - 1] * BASE + a[n - 2]);
+        firstDigit = (int) min<ll>(BASE - 1, (ll) sqrt((double) a[n - 1] * BASE + a[n - 2]));
         int q = firstDigit;
         BigInt res;
 
         for (int j = n / 2 - 1; j >= 0; j--) {
-            for (; ; --q) {
-                BigInt r1 = (r - (res * 2 * BigInt(BASE) + q) * q) * BigInt(BASE) * BigInt(BASE);
+            auto rem = [&](ll d) {                      // phần dư khi chọn chữ số d (< 0 nghĩa là d quá lớn)
+                BigInt r1 = (r - (res * 2 * BigInt(BASE) + d) * d) * BigInt(BASE) * BigInt(BASE);
                 r1 += (j > 0 ? 1ll * a[2 * j - 1] * BASE + a[2 * j - 2] : 0);
-                if (r1 >= 0) {
-                    r = r1;
-                    break;
-                }
+                return r1;
+            };
+            q = min(q, BASE - 1);
+            BigInt r1 = rem(q);
+            while (r1 < 0) r1 = rem(--q);               // ước lượng quá lớn -> giảm
+            while (q + 1 < BASE) {                      // ước lượng quá nhỏ -> tăng
+                BigInt r2 = rem(q + 1);
+                if (r2 < 0) break;
+                q++, r1 = r2;
             }
+            r = r1;
             res *= BASE;
             res += q;
 

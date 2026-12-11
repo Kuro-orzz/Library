@@ -40,6 +40,25 @@ string rndDigits(int n, mt19937 &g, bool neg = false) {
     return s;
 }
 
+// ---------- luy thua modulo bang __int128, doc lap voi BigInt (dung cho muc 13, 14) ----------
+ll mulmod(ll a, ll b, ll m) { return (ll)((__int128)a * b % m); }
+ll powmod(ll x, ll e, ll m) {
+    ll r = 1 % m;
+    for (x %= m; e; e >>= 1, x = mulmod(x, x, m)) if (e & 1) r = mulmod(r, x, m);
+    return r;
+}
+ll strMod(const string &s, ll m) {                  // s >= 0 dang xau thap phan
+    ll r = 0;
+    for (char c : s) r = (ll)(((__int128)r * 10 + (c - '0')) % m);
+    return r;
+}
+// x^e mod m voi e la xau thap phan: x^(10q + d) = (x^q)^10 * x^d
+ll refPow(ll x, const string &e, ll m) {
+    ll r = 1 % m;
+    for (char c : e) r = mulmod(powmod(r, 10, m), powmod(x, c - '0', m), m);
+    return r;
+}
+
 void solve() {
     mt19937 g(20260726);
 
@@ -222,6 +241,103 @@ void solve() {
       assert(os.str() == "1000000000000000000   42"); }
     { istringstream is("-123456789012345678901234567890"); B a; is >> a;
       assert(a.toString() == "-123456789012345678901234567890"); }
+
+    // ---------- 13. pow(a, b, ll mod): mod hop so, co so khong nguyen to cung nhau voi mod ----------
+    // b < 64: tinh truc tiep; b >= 64: rut gon so mu theo phi(mod) (dinh ly Euler mo rong)
+    // co so am; mod > 3e9 (x * x phai nhan bang __int128)
+    for (ll m : {1LL, 2LL, 12LL, 1000000LL, 1LL << 31, 998244353LL * 3, 1000000007LL, 10000000019LL, 1LL << 40}) {
+        for (ll a : {0LL, 1LL, 2LL, 6LL, 10LL, 12LL, 999983LL, 123456789012LL, -1LL, -7LL, -12LL, -999983LL}) {
+            vector<string> exps = {"0", "1", "2", "3", "30", "31", "32", "33", "63", "64", "65", "100"};
+            for (int t = 0; t < 4; t++) exps.push_back(rndDigits(1 + g() % 40, g));
+            for (const string &e : exps)
+                assert(pow(B(a), B(e), m) == B(refPow((a % m + m) % m, e, m)));
+        }
+    }
+    // D = 1 (BASE = 10 < 64) va D = 4: nguong so mu phai tinh theo gia tri b, khong theo so limb
+    for (ll m : {1LL << 31, 12LL, 1000000LL}) {
+        for (ll a : {2LL, 6LL, -10LL}) {
+            for (int e = 0; e <= 100; e++) {
+                ll want = refPow((a % m + m) % m, to_string(e), m);
+                assert(pow(B1(a), B1(e), m) == B1(want) && pow(B4(a), B4(e), m) == B4(want));
+            }
+        }
+    }
+    assert(pow(B1(2), B1(10), 1LL << 31) == B1(1024));
+    assert(pow(B(3), B(100), 10000000019LL) == B(4637437921LL));
+
+    // ---------- 14. pow(a, b, BigInt mod) ----------
+    // 14a. mod vua long long: doi chieu __int128
+    for (ll m : {1LL, 7LL, 1000000007LL, 998244353LL * 3, 999999999999999989LL, 1000000000000000003LL, 4000000000000000000LL}) {
+        for (int t = 0; t < 10; t++) {
+            string a = rndDigits(1 + g() % 30, g), e = t < 3 ? to_string(t) : rndDigits(1 + g() % 25, g);
+            bool neg = t % 2;                                               // co so am
+            ll am = strMod(a, m);
+            if (neg) am = (m - am) % m;
+            B A = neg ? -B(a) : B(a);
+            B r = pow(A, B(e), B(m));
+            assert(r == B(refPow(am, e, m)) && r >= 0 && r < B(m));
+            if (m <= 1000000000000LL) assert(r == pow(A, B(e), m));         // khop ban ll mod (phi(mod) can O(sqrt(mod)))
+        }
+    }
+    // 14b. mod lon: P = 2^127 - 1 la so nguyen to => a^(P-1) = 1, a^P = a (mod P)
+    {
+        B P = pow(B(2), B(127)) - 1;
+        assert(P.toString() == "170141183460469231731687303715884105727");
+        for (int t = 0; t < 4; t++) {
+            B a(rndDigits(1 + g() % 35, g));
+            assert(pow(a, P - 1, P) == 1 && pow(a, P, P) == a);
+        }
+        // a^(e1 + e2) = a^e1 * a^e2 (mod M) voi M bat ky
+        for (int t = 0; t < 4; t++) {
+            B M(rndDigits(20 + g() % 50, g)), a(rndDigits(1 + g() % 80, g));
+            B e1(rndDigits(1 + g() % 30, g)), e2(rndDigits(1 + g() % 30, g));
+            assert(pow(a, e1 + e2, M) == pow(a, e1, M) * pow(a, e2, M) % M);
+            assert(pow(a, B(0), M) == 1 && pow(a, B(1), M) == a % M);
+        }
+    }
+    // 14c. co so am, so mu chan va le: ket qua nam trong [0, mod)
+    for (ll m : {1000000007LL, 998244353LL * 3}) {
+        for (ll a : {-2LL, -12LL, -999983LL}) {
+            for (const string &e : {string("0"), string("1"), string("2"), string("3"), string("64"), string("65"),
+                                    string("100000000000000000000"), string("100000000000000000001")}) {
+                ll want = refPow((a % m + m) % m, e, m);
+                assert(pow(B(a), B(e), m) == B(want) && pow(B(a), B(e), B(m)) == B(want));
+            }
+        }
+    }
+
+    // ---------- 15. sqrt: so lon (nhieu limb) va D = 4, D = 1 ----------
+    auto checkSqrt = [](auto a) {                   // r = floor(sqrt(a)) <=> r^2 <= a < (r + 1)^2
+        auto r = sqrt(a);
+        assert(r >= 0 && r * r <= a && (r + 1) * (r + 1) > a);
+    };
+    for (int t = 0; t < 30; t++) {
+        string s = rndDigits(1 + g() % 400, g);
+        checkSqrt(B(s));
+        checkSqrt(B4(s.substr(0, 1 + g() % 200)));
+        checkSqrt(B1(s.substr(0, 1 + g() % 80)));
+        B x(rndDigits(1 + g() % 200, g));
+        assert(sqrt(x * x) == x && sqrt(x * x - 1) == x - 1 && sqrt(x * x + 2 * x) == x);
+        B4 x4(rndDigits(1 + g() % 100, g));
+        assert(sqrt(x4 * x4) == x4 && sqrt(x4 * x4 - 1) == x4 - 1);
+        B1 x1(rndDigits(1 + g() % 40, g));
+        assert(sqrt(x1 * x1) == x1 && sqrt(x1 * x1 - 1) == x1 - 1);
+    }
+    for (int k : {1, 8, 9, 10, 18, 50, 100}) {      // 10^(2k) va 10^(2k) - 1
+        B p = pow(B(10), B(k)), p2 = p * p;
+        assert(sqrt(p2) == p && sqrt(p2 - 1) == p - 1);
+        assert(sqrt(B4(p2.toString())) == B4(p.toString()) && sqrt(B1(p2.toString())) == B1(p.toString()));
+    }
+    // so bat dau bang nhieu chu so 9: double lam tron len => firstDigit = BASE (chia cho 0),
+    // uoc luong chu so co the thap hon chu so dung
+    assert(sqrt(B("999999999999999999")) == B(999999999));
+    assert(sqrt(B("9999999999999999800000000000000001")) == B("99999999999999999"));
+    for (int k = 1; k <= 40; k++) {
+        for (int dx = 1; dx <= 3; dx++) {
+            B x = pow(B(10), B(k)) - dx;
+            assert(sqrt(x * x) == x && sqrt(x * x - 1) == x - 1 && sqrt(x * x + 2 * x) == x);
+        }
+    }
 
     ll a, b; cin >> a >> b;
     cout << a + b << '\n';

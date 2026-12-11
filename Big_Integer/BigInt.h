@@ -35,13 +35,11 @@ public:
 
     BigInt &operator=(int64_t val) {
         digit.clear();
-        if (val < 0) {
-            neg = true;
-            val = -val;
-        } else neg = false;
-        while (val) {
-            digit.push_back(val % BASE);
-            val /= BASE;
+        neg = val < 0;
+        uint64_t u = neg ? -(uint64_t)val : (uint64_t)val;  // -LLONG_MIN tràn int64 => đổi sang unsigned trước
+        while (u) {
+            digit.push_back(u % BASE);
+            u /= BASE;
         }
         return *this;
     }
