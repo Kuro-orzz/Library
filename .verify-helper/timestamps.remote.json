@@ -31,6 +31,7 @@
 "Graph/Aizu/aizu_grl_6_a_maximum_flow.test.cpp": "2026-12-04 11:09:38 +0700",
 "Graph/Aizu/aizu_grl_6_a_maximum_flow2.test.cpp": "2026-12-04 11:09:38 +0700",
 "Graph/Aizu/aizu_grl_6_b_minimum_cost_flow.test.cpp": "2026-12-04 11:09:38 +0700",
+"Graph/Yosupo/Eulerian_trail_directed.test.cpp": "2026-12-11 14:17:01 +0700",
 "NumberTheory/Aizu/aizu_alds1_1_b_gcd.test.cpp": "2026-12-04 11:09:38 +0700",
 "NumberTheory/Aizu/aizu_alds1_1_c_check_prime.test.cpp": "2026-12-04 11:09:38 +0700",
 "NumberTheory/Aizu/aizu_ntl_1_a_prime_factor.test.cpp": "2026-12-04 11:09:38 +0700",
