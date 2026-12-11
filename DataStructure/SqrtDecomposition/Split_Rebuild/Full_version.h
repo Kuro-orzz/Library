@@ -116,8 +116,8 @@ struct Sqrt {
     }
 
     void insert(int i, int x) {
-        a[n++] = x;
         int j = split(i);
+        n++;
         int cur = ++cnt;
         vector<int> v({x});
         blocks[cur] = Block(v);
@@ -128,6 +128,7 @@ struct Sqrt {
         int j = split(i);
         split(i + 1);
         blockId.erase(blockId.begin() + j);
+        n--;
     }
 
     void set(int l, int r, int x) {
