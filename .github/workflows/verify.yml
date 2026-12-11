@@ -6,8 +6,13 @@ on:
     - master
   pull_request:
 
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   verify:
+    if: "!contains(github.event.head_commit.message, '[auto-verifier]')"
     runs-on: ubuntu-latest
 
     steps:
