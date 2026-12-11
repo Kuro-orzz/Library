@@ -28,6 +28,12 @@ data:
     path: Big_Integer/Aizu/Remainder_of_Big_Integers.test.cpp
     title: Big_Integer/Aizu/Remainder_of_Big_Integers.test.cpp
   - icon: ':heavy_check_mark:'
+    path: Big_Integer/Yosupo/Addition_of_Big_Integers_full.test.cpp
+    title: Big_Integer/Yosupo/Addition_of_Big_Integers_full.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: Big_Integer/Yosupo/Unit_test_full_arith.test.cpp
+    title: Big_Integer/Yosupo/Unit_test_full_arith.test.cpp
+  - icon: ':heavy_check_mark:'
     path: Big_Integer/Yosupo/Unit_test_math.test.cpp
     title: Big_Integer/Yosupo/Unit_test_math.test.cpp
   - icon: ':heavy_check_mark:'
@@ -96,6 +102,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - Big_Integer/Yosupo/Unit_test_math.test.cpp
+  - Big_Integer/Yosupo/Unit_test_full_arith.test.cpp
+  - Big_Integer/Yosupo/Addition_of_Big_Integers_full.test.cpp
   - Big_Integer/Aizu/Remainder_of_Big_Integers.test.cpp
   - Big_Integer/Aizu/Difference_of_Big_Integers.test.cpp
   - Big_Integer/Aizu/Multiplication_of_Big_Integers_II.test.cpp

@@ -59,89 +59,91 @@ data:
     \ digit;\n\n    BigInt(): sign(1) {}\n\n    BigInt(const string &s) { *this =\
     \ s; }\n\n    BigInt(int64_t val) { *this = val; }\n\n    BigInt &operator = (const\
     \ string &s) {\n        read(s);\n        return *this;\n    }\n\n    BigInt &operator\
-    \ = (int64_t val) {\n        sign = val >= 0 ? 1 : -1;\n        val = llabs(val);\n\
-    \        digit.clear();\n        for (; val; val /= BASE) {\n            digit.push_back(val\
-    \ % BASE);\n        }\n        trim();\n        return *this;\n    }\n\n    BigInt\
-    \ &operator += (const BigInt &b) {\n        if (sign != b.sign) {\n          \
-    \  BigInt t = b;\n            t.sign *= -1;\n            return *this -= t;\n\
-    \        }\n        int carry = 0, len = (int)max(size(), b.size());\n       \
-    \ for (int i = 0; i < len; i++) {\n            int sum = carry;\n            if\
-    \ (i < (int)size()) sum += digit[i];\n            if (i < (int)b.size()) sum +=\
-    \ b[i];\n            if (i < (int)size()) digit[i] = sum % BASE;\n           \
-    \ else digit.push_back(sum % BASE);\n            carry = sum / BASE;\n       \
-    \ }\n        if (carry) digit.push_back(carry);\n        trim();\n        return\
-    \ *this;\n    }\n\n    BigInt &operator -= (const BigInt &b) {\n        if (sign\
-    \ != b.sign) {\n            return *this += (-b);\n        }\n        if (__compare_abs(b)\
-    \ == -1) {\n            BigInt t = b;\n            t -= *this;\n            t.sign\
-    \ *= -1;\n            return *this = t;\n        }\n        int borrow = 0, len\
-    \ = (int)max(size(), b.size());\n        for (int i = 0; i < len; i++) {\n   \
-    \         int sub = -borrow;\n            if (i < (int)size()) sub += digit[i];\n\
-    \            if (i < (int)b.size()) sub -= b[i];\n            if (sub < 0) sub\
-    \ += BASE, borrow = 1;\n            else borrow = 0;\n            digit[i] = sub;\n\
-    \        }\n        trim();\n        return *this;\n    }\n\n    BigInt &operator\
-    \ *= (const BigInt &b) {\n        return *this = karatsuba(*this, b);\n    }\n\
-    \n    BigInt &operator /= (const BigInt &b) {\n        *this = divmod(*this, b).first;\n\
-    \        return *this;\n    }\n\n    BigInt &operator %= (const BigInt &b) {\n\
-    \        *this = divmod(*this, b).second;\n        return *this;\n    }\n\n  \
-    \  // ------------------------ Operator ------------------------\n    // BigInt\
-    \ += Int\n    BigInt &operator += (int64_t t) { return *this += BigInt(t); }\n\
-    \    BigInt &operator -= (int64_t t) { return *this -= BigInt(t); }\n    BigInt\
-    \ &operator *= (int64_t t) { return *this *= BigInt(t); }\n    BigInt &operator\
-    \ /= (int64_t t) { \n        assert(t != 0); // not divided for 0\n        if\
-    \ (t < 0) {\n            sign = -sign;\n            t = -t;\n        }\n     \
-    \   int64_t rem = 0;\n        for (int i = (int)size() - 1; i >= 0; i--) {\n \
-    \           int64_t cur = rem * BASE + (*this)[i];\n            (*this)[i] = uint32_t(cur\
-    \ / t);\n            rem = cur % t;\n        } \n        trim();\n        return\
-    \ *this;\n    }\n    BigInt &operator %= (int64_t t) {\n        assert(t != 0);\n\
-    \        int64_t rem = 0;\n        for (int i = (int)size() - 1; i >= 0; i--)\
-    \ {\n            int64_t cur = rem * BASE + (*this)[i];\n            rem = cur\
-    \ % t;\n        }\n        if (rem < 0) rem += llabs(t);\n        int s = sign;\n\
-    \        *this = rem;\n        if (!isZero()) sign = s;\n        return *this;\n\
-    \    }\n\n    BigInt operator - () const { BigInt res = *this; res *= -1; return\
-    \ res; } // -a;\n    BigInt operator + () const { return BigInt(*this); } // +a;\n\
-    \    BigInt &operator ++ () { *this += 1; return *this; } // ++a;\n    BigInt\
-    \ &operator -- () { *this -= 1; return *this; } // --a;\n    BigInt operator ++\
-    \ (int) { BigInt res = *this; *this += 1; return res; } // a++;\n    BigInt operator\
-    \ -- (int) { BigInt res = *this; *this -= 1; return res; } // a--;\n\n    // BigInt\
-    \ = BigInt + BigInt\n    BigInt operator + (const BigInt &b) const { return BigInt(*this)\
-    \ += b; }\n    BigInt operator - (const BigInt &b) const { return BigInt(*this)\
-    \ -= b; }\n    BigInt operator * (const BigInt &b) const { return BigInt(*this)\
-    \ *= b; }\n    BigInt operator / (const BigInt &b) const { return BigInt(*this)\
-    \ /= b; }\n    BigInt operator % (const BigInt &b) const { return BigInt(*this)\
-    \ %= b; }\n\n    // BigInt = BigInt + Int\n    BigInt operator + (int64_t t) const\
-    \ { return BigInt(*this) += t; }\n    BigInt operator - (int64_t t) const { return\
-    \ BigInt(*this) -= t; }\n    BigInt operator * (int64_t t) const { return BigInt(*this)\
-    \ *= t; }\n    BigInt operator / (int64_t t) const { return BigInt(*this) /= t;\
-    \ }\n    BigInt operator % (int64_t t) const { return BigInt(*this) %= t; }\n\n\
-    \    // BigInt = Int + BigInt\n    friend BigInt operator + (int64_t t, const\
-    \ BigInt &b) { BigInt res(t); res += b; return res; }\n    friend BigInt operator\
-    \ - (int64_t t, const BigInt &b) { BigInt res(t); res -= b; return res; }\n  \
-    \  friend BigInt operator * (int64_t t, const BigInt &b) { BigInt res(t); res\
-    \ *= b; return res; }\n    friend BigInt operator / (int64_t t, const BigInt &b)\
-    \ { BigInt res(t); res /= b; return res; }\n    friend BigInt operator % (int64_t\
-    \ t, const BigInt &b) { BigInt res(t); res %= b; return res; }\n\n    uint32_t\
-    \ operator [] (const int i) const { assert(i >= 0 && i < (int)size()); return\
-    \ digit[i]; }\n    uint32_t &operator [] (const int i) { assert(i >= 0 && i <\
-    \ (int)size()); return digit[i]; }\n\n    // ------------------------- Comparison\
-    \ ---------------------\n    bool operator < (const BigInt &b) const {\n     \
-    \   if (sign != b.sign) {\n            return sign < b.sign;\n        }\n    \
-    \    int c = __compare_abs(b);\n        return sign == 1 ? c < 0 : c > 0;\n  \
-    \  }\n\n    bool operator > (const BigInt &b) const { return b < *this; }\n  \
-    \  bool operator <= (const BigInt &b) const { return !(b < *this); }\n    bool\
-    \ operator >= (const BigInt &b) const { return !(*this < b); }\n    bool operator\
-    \ == (const BigInt &b) const { return !(*this < b) && !(b < *this); }\n    bool\
-    \ operator != (const BigInt &b) const { return *this < b || b < *this; }\n\n \
-    \   bool operator == (int64_t t) const { return *this == BigInt(t); }\n    bool\
-    \ operator != (int64_t t) const { return *this != BigInt(t); }\n    bool operator\
-    \ < (int64_t t) const { return *this < BigInt(t); }\n    bool operator <= (int64_t\
-    \ t) const { return *this <= BigInt(t); }\n    bool operator > (int64_t t) const\
-    \ { return *this > BigInt(t); }\n    bool operator >= (int64_t t) const { return\
-    \ *this >= BigInt(t); }\n\n    // 0 if |a| == |b|\n    // -1 if |a| < |b|\n  \
-    \  // 1 if |a| > |b|\n    int __compare_abs(const BigInt &b) const {\n       \
-    \ if (size() != b.size()) {\n            return size() < b.size() ? -1 : 1;\n\
-    \        }\n        for (int i = (int)size() - 1; i >= 0; i--) {\n           \
-    \ if ((*this)[i] != b[i]) {\n                return (*this)[i] < b[i] ? -1 : 1;\n\
-    \            }\n        }\n        return 0;\n    }\n\n    // --------------------\
+    \ = (int64_t val) {\n        sign = val >= 0 ? 1 : -1;\n        uint64_t u = val\
+    \ >= 0 ? (uint64_t)val : -(uint64_t)val;     // -LLONG_MIN tr\xE0n int64 => \u0111\
+    \u1ED5i sang unsigned tr\u01B0\u1EDBc\n        digit.clear();\n        for (;\
+    \ u; u /= BASE) {\n            digit.push_back(u % BASE);\n        }\n       \
+    \ trim();\n        return *this;\n    }\n\n    BigInt &operator += (const BigInt\
+    \ &b) {\n        if (sign != b.sign) {\n            BigInt t = b;\n          \
+    \  t.sign *= -1;\n            return *this -= t;\n        }\n        int carry\
+    \ = 0, len = (int)max(size(), b.size());\n        for (int i = 0; i < len; i++)\
+    \ {\n            int sum = carry;\n            if (i < (int)size()) sum += digit[i];\n\
+    \            if (i < (int)b.size()) sum += b[i];\n            if (i < (int)size())\
+    \ digit[i] = sum % BASE;\n            else digit.push_back(sum % BASE);\n    \
+    \        carry = sum / BASE;\n        }\n        if (carry) digit.push_back(carry);\n\
+    \        trim();\n        return *this;\n    }\n\n    BigInt &operator -= (const\
+    \ BigInt &b) {\n        if (sign != b.sign) {\n            return *this += (-b);\n\
+    \        }\n        if (__compare_abs(b) == -1) {\n            BigInt t = b;\n\
+    \            t -= *this;\n            t.sign *= -1;\n            return *this\
+    \ = t;\n        }\n        int borrow = 0, len = (int)max(size(), b.size());\n\
+    \        for (int i = 0; i < len; i++) {\n            int sub = -borrow;\n   \
+    \         if (i < (int)size()) sub += digit[i];\n            if (i < (int)b.size())\
+    \ sub -= b[i];\n            if (sub < 0) sub += BASE, borrow = 1;\n          \
+    \  else borrow = 0;\n            digit[i] = sub;\n        }\n        trim();\n\
+    \        return *this;\n    }\n\n    BigInt &operator *= (const BigInt &b) {\n\
+    \        return *this = karatsuba(*this, b);\n    }\n\n    BigInt &operator /=\
+    \ (const BigInt &b) {\n        *this = divmod(*this, b).first;\n        return\
+    \ *this;\n    }\n\n    BigInt &operator %= (const BigInt &b) {\n        *this\
+    \ = divmod(*this, b).second;\n        return *this;\n    }\n\n    // ------------------------\
+    \ Operator ------------------------\n    // BigInt += Int\n    BigInt &operator\
+    \ += (int64_t t) { return *this += BigInt(t); }\n    BigInt &operator -= (int64_t\
+    \ t) { return *this -= BigInt(t); }\n    BigInt &operator *= (int64_t t) { return\
+    \ *this *= BigInt(t); }\n    BigInt &operator /= (int64_t t) { \n        assert(t\
+    \ != 0); // not divided for 0\n        __int128 d = t; // __int128: -t v\xE0 rem\
+    \ * BASE kh\xF4ng b\u1ECB tr\xE0n\n        if (d < 0) {\n            sign = -sign;\n\
+    \            d = -d;\n        }\n        __int128 rem = 0;\n        for (int i\
+    \ = (int)size() - 1; i >= 0; i--) {\n            __int128 cur = rem * BASE + (*this)[i];\n\
+    \            (*this)[i] = uint32_t(cur / d);\n            rem = cur % d;\n   \
+    \     } \n        trim();\n        return *this;\n    }\n    BigInt &operator\
+    \ %= (int64_t t) {\n        assert(t != 0);\n        __int128 d = t < 0 ? -(__int128)t\
+    \ : t, rem = 0;\n        for (int i = (int)size() - 1; i >= 0; i--) {\n      \
+    \      rem = (rem * BASE + (*this)[i]) % d;\n        }\n        int s = sign;\n\
+    \        *this = (int64_t)rem;\n        if (!isZero()) sign = s;\n        return\
+    \ *this;\n    }\n\n    BigInt operator - () const { BigInt res = *this; res *=\
+    \ -1; return res; } // -a;\n    BigInt operator + () const { return BigInt(*this);\
+    \ } // +a;\n    BigInt &operator ++ () { *this += 1; return *this; } // ++a;\n\
+    \    BigInt &operator -- () { *this -= 1; return *this; } // --a;\n    BigInt\
+    \ operator ++ (int) { BigInt res = *this; *this += 1; return res; } // a++;\n\
+    \    BigInt operator -- (int) { BigInt res = *this; *this -= 1; return res; }\
+    \ // a--;\n\n    // BigInt = BigInt + BigInt\n    BigInt operator + (const BigInt\
+    \ &b) const { return BigInt(*this) += b; }\n    BigInt operator - (const BigInt\
+    \ &b) const { return BigInt(*this) -= b; }\n    BigInt operator * (const BigInt\
+    \ &b) const { return BigInt(*this) *= b; }\n    BigInt operator / (const BigInt\
+    \ &b) const { return BigInt(*this) /= b; }\n    BigInt operator % (const BigInt\
+    \ &b) const { return BigInt(*this) %= b; }\n\n    // BigInt = BigInt + Int\n \
+    \   BigInt operator + (int64_t t) const { return BigInt(*this) += t; }\n    BigInt\
+    \ operator - (int64_t t) const { return BigInt(*this) -= t; }\n    BigInt operator\
+    \ * (int64_t t) const { return BigInt(*this) *= t; }\n    BigInt operator / (int64_t\
+    \ t) const { return BigInt(*this) /= t; }\n    BigInt operator % (int64_t t) const\
+    \ { return BigInt(*this) %= t; }\n\n    // BigInt = Int + BigInt\n    friend BigInt\
+    \ operator + (int64_t t, const BigInt &b) { BigInt res(t); res += b; return res;\
+    \ }\n    friend BigInt operator - (int64_t t, const BigInt &b) { BigInt res(t);\
+    \ res -= b; return res; }\n    friend BigInt operator * (int64_t t, const BigInt\
+    \ &b) { BigInt res(t); res *= b; return res; }\n    friend BigInt operator / (int64_t\
+    \ t, const BigInt &b) { BigInt res(t); res /= b; return res; }\n    friend BigInt\
+    \ operator % (int64_t t, const BigInt &b) { BigInt res(t); res %= b; return res;\
+    \ }\n\n    uint32_t operator [] (const int i) const { assert(i >= 0 && i < (int)size());\
+    \ return digit[i]; }\n    uint32_t &operator [] (const int i) { assert(i >= 0\
+    \ && i < (int)size()); return digit[i]; }\n\n    // -------------------------\
+    \ Comparison ---------------------\n    bool operator < (const BigInt &b) const\
+    \ {\n        if (sign != b.sign) {\n            return sign < b.sign;\n      \
+    \  }\n        int c = __compare_abs(b);\n        return sign == 1 ? c < 0 : c\
+    \ > 0;\n    }\n\n    bool operator > (const BigInt &b) const { return b < *this;\
+    \ }\n    bool operator <= (const BigInt &b) const { return !(b < *this); }\n \
+    \   bool operator >= (const BigInt &b) const { return !(*this < b); }\n    bool\
+    \ operator == (const BigInt &b) const { return !(*this < b) && !(b < *this); }\n\
+    \    bool operator != (const BigInt &b) const { return *this < b || b < *this;\
+    \ }\n\n    bool operator == (int64_t t) const { return *this == BigInt(t); }\n\
+    \    bool operator != (int64_t t) const { return *this != BigInt(t); }\n    bool\
+    \ operator < (int64_t t) const { return *this < BigInt(t); }\n    bool operator\
+    \ <= (int64_t t) const { return *this <= BigInt(t); }\n    bool operator > (int64_t\
+    \ t) const { return *this > BigInt(t); }\n    bool operator >= (int64_t t) const\
+    \ { return *this >= BigInt(t); }\n\n    // 0 if |a| == |b|\n    // -1 if |a| <\
+    \ |b|\n    // 1 if |a| > |b|\n    int __compare_abs(const BigInt &b) const {\n\
+    \        if (size() != b.size()) {\n            return size() < b.size() ? -1\
+    \ : 1;\n        }\n        for (int i = (int)size() - 1; i >= 0; i--) {\n    \
+    \        if ((*this)[i] != b[i]) {\n                return (*this)[i] < b[i] ?\
+    \ -1 : 1;\n            }\n        }\n        return 0;\n    }\n\n    // --------------------\
     \ karatsuba ---------------------\n    BigInt mul_simple(const BigInt &a, const\
     \ BigInt &b) {\n        BigInt res;\n        res.sign = a.sign * b.sign;\n   \
     \     res.digit.resize(a.size() + b.size());\n        for (int i = 0; i < (int)a.size();\
@@ -191,53 +193,61 @@ data:
     \ }\n\n    string toString() const {\n        ostringstream oss;\n        oss\
     \ << *this;\n        return oss.str();\n    }\n\n    // ------------------- Binary\
     \ Exponentiation -----------------\n    friend BigInt pow(const BigInt &a, const\
-    \ BigInt &b, ll mod) {\n        auto reduce = [&](ll m) {                    \
-    \   // *this mod m, kh\xF4ng copy\n            return [&, m](const BigInt &x)\
-    \ {\n                ll r = 0;\n                for (int i = (int)x.size() - 1;\
-    \ i >= 0; i--) r = (r * BASE + x[i]) % m;\n                return r;\n       \
-    \     };\n        };\n        ll x = reduce(mod)(a) , e;\n        if (b.isZero())\
-    \ return BigInt(1 % mod);\n        if (b.size() > 1 || b[0] >= 32) {\n       \
-    \     ll ph = eulerPhi(mod);\n            e = reduce(ph)(b) + ph;\n        } else\
-    \ {\n            e = b[0];\n        }\n        ll res = 1 % mod;\n        for\
-    \ (; e; e >>= 1, x = x * x % mod) {\n            if (e & 1) res = res * x % mod;\n\
-    \        }\n        return BigInt(res);\n    }\n\n    // only support b >= 0,\
-    \ if b < 0 need to implement modulo inverse\n    friend BigInt pow(const BigInt\
-    \ &a, const BigInt &b, const BigInt &mod) {\n        BigInt x = a % mod, res =\
-    \ BigInt(1) % mod;\n        auto pw = [&](BigInt t, uint32_t e) {           //\
-    \ t^e mod `mod`\n            BigInt r = BigInt(1) % mod;\n            while (e)\
-    \ {\n                if (e & 1) r = r * t % mod;\n                e >>= 1;\n \
-    \               if (e) t = t * t % mod;\n            }\n            return r;\n\
-    \        };\n        for (int i = 0; i < (int)b.size(); i++) {       // b = sum\
-    \ b[i] * BASE^i\n            if (b[i]) res = res * pw(x, b[i]) % mod;    // res\
-    \ *= x^(b[i])\n            if (i + 1 < (int)b.size()) x = pw(x, BASE); // x =\
-    \ x^BASE\n        }\n        return res;\n    }\n    friend BigInt pow(const BigInt\
-    \ &a, const BigInt &b) {\n        BigInt x(a), y(b), res(1);\n        while (y\
-    \ != 0) {\n            if (y[0] % 2 == 1) res = res * x;\n            x = x *\
-    \ x;\n            y /= 2;\n        }\n        return res;\n    }\n\n    friend\
-    \ BigInt __gcd(const BigInt &a, const BigInt &b) {\n        if (b == 0) return\
-    \ a.abs();\n        return __gcd(b, a % b);\n    }\n\n    friend BigInt __lcm(const\
-    \ BigInt &a, const BigInt &b) {\n        if (a == 0 || b == 0) return BigInt(0);\n\
-    \        return (a / __gcd(a, b) * b).abs();\n    }\n\n    // safe sqrt for long\
-    \ long and BigInt\n    friend BigInt sqrt(const BigInt &a1) {\n        BigInt\
-    \ a = a1;\n        while (a.digit.empty() || a.size() % 2 == 1) {\n          \
-    \  a.digit.push_back(0);\n        }\n\n        int n = a.size();\n        int\
-    \ firstDigit = (int) sqrt((double) a[n - 1] * BASE + a[n - 2]);\n        int norm\
-    \ = BASE / (firstDigit + 1);\n        a = a * norm * norm;\n        while (a.digit.empty()\
-    \ || a.size() % 2 == 1) {\n            a.digit.push_back(0);\n        }\n\n  \
-    \      BigInt r = 1ll * a[n - 1] * BASE + a[n - 2];\n        firstDigit = (int)\
-    \ sqrt((double) a[n - 1] * BASE + a[n - 2]);\n        int q = firstDigit;\n  \
-    \      BigInt res;\n\n        for (int j = n / 2 - 1; j >= 0; j--) {\n       \
-    \     for (; ; --q) {\n                BigInt r1 = (r - (res * 2 * BigInt(BASE)\
-    \ + q) * q) * BigInt(BASE) * BigInt(BASE);\n                r1 += (j > 0 ? 1ll\
-    \ * a[2 * j - 1] * BASE + a[2 * j - 2] : 0);\n                if (r1 >= 0) {\n\
-    \                    r = r1;\n                    break;\n                }\n\
-    \            }\n            res *= BASE;\n            res += q;\n\n          \
-    \  if (j > 0) {\n                int d1 = res.size() + 2 < r.size() ? r[res.size()\
-    \ + 2] : 0;\n                int d2 = res.size() + 1 < r.size() ? r[res.size()\
-    \ + 1] : 0;\n                int d3 = res.size() < r.size() ? r[res.size()] :\
-    \ 0;\n                q = (1ll * d1 * BASE * BASE + 1ll * d2 * BASE + d3) / (firstDigit\
-    \ * 2);\n            }\n        }\n\n        res.trim();\n        return res /\
-    \ norm;\n    }\n\n    // ---------------------- Input Output ---------------------\n\
+    \ BigInt &b, ll mod) {\n        assert(mod >= 1 && b >= 0);\n        auto reduce\
+    \ = [](const BigInt &x, ll m) {                       // |x| mod m, kh\xF4ng copy\n\
+    \            __int128 r = 0;\n            for (int i = (int)x.size() - 1; i >=\
+    \ 0; i--) r = (r * BASE + x[i]) % m;\n            return (ll)r;\n        };\n\
+    \        ll x = reduce(a, mod), e = 0;\n        if (a.sign < 0 && x) x = mod -\
+    \ x;\n        if (b.isZero()) return BigInt(1 % mod);\n        if (b >= 64) {\n\
+    \            ll ph = eulerPhi(mod);\n            e = reduce(b, ph) + ph;\n   \
+    \     } else {\n            for (int i = (int)b.size() - 1; i >= 0; i--) e = e\
+    \ * BASE + b[i];\n        }\n        ll res = 1 % mod;\n        for (; e; e >>=\
+    \ 1, x = (ll)((__int128)x * x % mod)) {\n            if (e & 1) res = (ll)((__int128)res\
+    \ * x % mod);\n        }\n        return BigInt(res);\n    }\n\n    // only support\
+    \ b >= 0, if b < 0 need to implement modulo inverse\n    friend BigInt pow(const\
+    \ BigInt &a, const BigInt &b, const BigInt &mod) {\n        BigInt x = a % mod,\
+    \ res = BigInt(1) % mod;\n        if (x < 0) x += mod;\n        auto pw = [&](BigInt\
+    \ t, uint32_t e) {           // t^e mod `mod`\n            BigInt r = BigInt(1)\
+    \ % mod;\n            while (e) {\n                if (e & 1) r = r * t % mod;\n\
+    \                e >>= 1;\n                if (e) t = t * t % mod;\n         \
+    \   }\n            return r;\n        };\n        for (int i = 0; i < (int)b.size();\
+    \ i++) {       // b = sum b[i] * BASE^i\n            if (b[i]) res = res * pw(x,\
+    \ b[i]) % mod;    // res *= x^(b[i])\n            if (i + 1 < (int)b.size()) x\
+    \ = pw(x, BASE); // x = x^BASE\n        }\n        return res;\n    }\n    friend\
+    \ BigInt pow(const BigInt &a, const BigInt &b) {\n        BigInt x(a), y(b), res(1);\n\
+    \        while (y != 0) {\n            if (y[0] % 2 == 1) res = res * x;\n   \
+    \         x = x * x;\n            y /= 2;\n        }\n        return res;\n  \
+    \  }\n\n    friend BigInt __gcd(const BigInt &a, const BigInt &b) {\n        if\
+    \ (b == 0) return a.abs();\n        return __gcd(b, a % b);\n    }\n\n    friend\
+    \ BigInt __lcm(const BigInt &a, const BigInt &b) {\n        if (a == 0 || b ==\
+    \ 0) return BigInt(0);\n        return (a / __gcd(a, b) * b).abs();\n    }\n\n\
+    \    // safe sqrt for long long and BigInt\n    friend BigInt sqrt(const BigInt\
+    \ &a1) {\n        BigInt a = a1;\n        while (a.digit.empty() || a.size() %\
+    \ 2 == 1) {\n            a.digit.push_back(0);\n        }\n\n        int n = a.size();\n\
+    \        int firstDigit = (int) min<ll>(BASE - 1, (ll) sqrt((double) a[n - 1]\
+    \ * BASE + a[n - 2]));\n        int norm = BASE / (firstDigit + 1);\n        a\
+    \ = a * norm * norm;\n        while (a.digit.empty() || a.size() % 2 == 1) {\n\
+    \            a.digit.push_back(0);\n        }\n\n        BigInt r = 1ll * a[n\
+    \ - 1] * BASE + a[n - 2];\n        firstDigit = (int) min<ll>(BASE - 1, (ll) sqrt((double)\
+    \ a[n - 1] * BASE + a[n - 2]));\n        int q = firstDigit;\n        BigInt res;\n\
+    \n        for (int j = n / 2 - 1; j >= 0; j--) {\n            auto rem = [&](ll\
+    \ d) {                      // ph\u1EA7n d\u01B0 khi ch\u1ECDn ch\u1EEF s\u1ED1\
+    \ d (< 0 ngh\u0129a l\xE0 d qu\xE1 l\u1EDBn)\n                BigInt r1 = (r -\
+    \ (res * 2 * BigInt(BASE) + d) * d) * BigInt(BASE) * BigInt(BASE);\n         \
+    \       r1 += (j > 0 ? 1ll * a[2 * j - 1] * BASE + a[2 * j - 2] : 0);\n      \
+    \          return r1;\n            };\n            q = min(q, BASE - 1);\n   \
+    \         BigInt r1 = rem(q);\n            while (r1 < 0) r1 = rem(--q);     \
+    \          // \u01B0\u1EDBc l\u01B0\u1EE3ng qu\xE1 l\u1EDBn -> gi\u1EA3m\n   \
+    \         while (q + 1 < BASE) {                      // \u01B0\u1EDBc l\u01B0\
+    \u1EE3ng qu\xE1 nh\u1ECF -> t\u0103ng\n                BigInt r2 = rem(q + 1);\n\
+    \                if (r2 < 0) break;\n                q++, r1 = r2;\n         \
+    \   }\n            r = r1;\n            res *= BASE;\n            res += q;\n\n\
+    \            if (j > 0) {\n                int d1 = res.size() + 2 < r.size()\
+    \ ? r[res.size() + 2] : 0;\n                int d2 = res.size() + 1 < r.size()\
+    \ ? r[res.size() + 1] : 0;\n                int d3 = res.size() < r.size() ? r[res.size()]\
+    \ : 0;\n                q = (1ll * d1 * BASE * BASE + 1ll * d2 * BASE + d3) /\
+    \ (firstDigit * 2);\n            }\n        }\n\n        res.trim();\n       \
+    \ return res / norm;\n    }\n\n    // ---------------------- Input Output ---------------------\n\
     \    /* only use for decimal number */\n    void read(const string &s) {\n   \
     \     if (s.empty()) { *this = 0; return; }\n        sign = (s[0] == '-' ? -1\
     \ : 1);\n        digit.clear();\n        int pos = (s[0] == '-' ? 1 : 0);\n  \
@@ -264,7 +274,7 @@ data:
   isVerificationFile: true
   path: Big_Integer/Aizu/Multiplication_of_Big_Integers.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 11:09:38+07:00'
+  timestamp: '2026-12-12 01:24:24+07:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: Big_Integer/Aizu/Multiplication_of_Big_Integers.test.cpp
