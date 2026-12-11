@@ -22,7 +22,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: DataStructure/DSU/Dsu.h
       title: DataStructure/DSU/Dsu.h
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/DSU/Dsu_2D.h
       title: DataStructure/DSU/Dsu_2D.h
     - icon: ':heavy_check_mark:'
@@ -72,19 +72,19 @@ data:
     - icon: ':heavy_check_mark:'
       path: DataStructure/SegTree/Affline.h
       title: DataStructure/SegTree/Affline.h
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/SegTree/LazySegTree.h
       title: DataStructure/SegTree/LazySegTree.h
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/SegTree/PersistentSegTree.h
       title: DataStructure/SegTree/PersistentSegTree.h
     - icon: ':heavy_check_mark:'
       path: DataStructure/SegTree/SegTree.h
       title: DataStructure/SegTree/SegTree.h
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/SegTree/SegTreeBeats1.h
       title: DataStructure/SegTree/SegTreeBeats1.h
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/SegTree/SegTreeBeats2.h
       title: DataStructure/SegTree/SegTreeBeats2.h
     - icon: ':heavy_check_mark:'
@@ -95,7 +95,7 @@ data:
       title: DataStructure/SegTree/SparseSegTree.h
   - name: DataStructure/SqrtDecomposition/Split_Rebuild
     pages:
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/SqrtDecomposition/Split_Rebuild/Full_version.h
       title: DataStructure/SqrtDecomposition/Split_Rebuild/Full_version.h
     - icon: ':heavy_check_mark:'
@@ -103,7 +103,7 @@ data:
       title: DataStructure/SqrtDecomposition/Split_Rebuild/Simplified_version.h
   - name: DataStructure/SqrtDecomposition
     pages:
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: DataStructure/SqrtDecomposition/Sqrt.h
       title: DataStructure/SqrtDecomposition/Sqrt.h
   - name: DataStructure/Yosupo
@@ -354,8 +354,17 @@ data:
   - name: DataStructure/Aizu
     pages:
     - icon: ':heavy_check_mark:'
+      path: DataStructure/Aizu/aizu_dsl_1_a_union_find.test.cpp
+      title: DataStructure/Aizu/aizu_dsl_1_a_union_find.test.cpp
+    - icon: ':heavy_check_mark:'
       path: DataStructure/Aizu/aizu_dsl_1_b_weighted_dsu.test.cpp
       title: DataStructure/Aizu/aizu_dsl_1_b_weighted_dsu.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/Aizu/aizu_dsl_2_e_fenwick_range_add.test.cpp
+      title: DataStructure/Aizu/aizu_dsl_2_e_fenwick_range_add.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/Aizu/aizu_dsl_2_g_lazy_segtree.test.cpp
+      title: DataStructure/Aizu/aizu_dsl_2_g_lazy_segtree.test.cpp
   - name: DataStructure/Yosupo
     pages:
     - icon: ':heavy_check_mark:'
@@ -370,6 +379,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: DataStructure/Yosupo/Point_add_range_sum.test.cpp
       title: DataStructure/Yosupo/Point_add_range_sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/Yosupo/Point_add_range_sum_sqrt.test.cpp
+      title: DataStructure/Yosupo/Point_add_range_sum_sqrt.test.cpp
     - icon: ':heavy_check_mark:'
       path: DataStructure/Yosupo/Predecessor_problem.test.cpp
       title: DataStructure/Yosupo/Predecessor_problem.test.cpp
@@ -400,6 +412,21 @@ data:
     - icon: ':heavy_check_mark:'
       path: DataStructure/Yosupo/Unionfind_with_potential.test.cpp
       title: DataStructure/Yosupo/Unionfind_with_potential.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/Yosupo/Unit_test_dsu.test.cpp
+      title: DataStructure/Yosupo/Unit_test_dsu.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/Yosupo/Unit_test_persistent_segtree.test.cpp
+      title: DataStructure/Yosupo/Unit_test_persistent_segtree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/Yosupo/Unit_test_segtree_beats1.test.cpp
+      title: DataStructure/Yosupo/Unit_test_segtree_beats1.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/Yosupo/Unit_test_segtree_beats2.test.cpp
+      title: DataStructure/Yosupo/Unit_test_segtree_beats2.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: DataStructure/Yosupo/Unit_test_sqrt_split_rebuild.test.cpp
+      title: DataStructure/Yosupo/Unit_test_sqrt_split_rebuild.test.cpp
   - name: Graph/Aizu
     pages:
     - icon: ':heavy_check_mark:'

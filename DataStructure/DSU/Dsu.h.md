@@ -13,11 +13,17 @@ data:
     title: Graph/Mst/Prim.h
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: DataStructure/Aizu/aizu_dsl_1_a_union_find.test.cpp
+    title: DataStructure/Aizu/aizu_dsl_1_a_union_find.test.cpp
+  - icon: ':heavy_check_mark:'
     path: DataStructure/Yosupo/Union_find.test.cpp
     title: DataStructure/Yosupo/Union_find.test.cpp
   - icon: ':heavy_check_mark:'
     path: DataStructure/Yosupo/Unionfind_with_potential.test.cpp
     title: DataStructure/Yosupo/Unionfind_with_potential.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_dsu.test.cpp
+    title: DataStructure/Yosupo/Unit_test_dsu.test.cpp
   - icon: ':heavy_check_mark:'
     path: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
     title: Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
@@ -96,7 +102,9 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - DataStructure/Yosupo/Union_find.test.cpp
+  - DataStructure/Yosupo/Unit_test_dsu.test.cpp
   - DataStructure/Yosupo/Unionfind_with_potential.test.cpp
+  - DataStructure/Aizu/aizu_dsl_1_a_union_find.test.cpp
   - Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
 documentation_of: DataStructure/DSU/Dsu.h
 layout: document

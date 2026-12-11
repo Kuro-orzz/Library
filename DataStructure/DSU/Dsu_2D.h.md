@@ -11,10 +11,13 @@ data:
   - icon: ':warning:'
     path: DataStructure/Aizu/test_dsu_2d_2.cpp
     title: DataStructure/Aizu/test_dsu_2d_2.cpp
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_dsu.test.cpp
+    title: DataStructure/Yosupo/Unit_test_dsu.test.cpp
   _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"template.h\"\n\n#include <bits/stdc++.h>\nusing namespace\
@@ -147,8 +150,9 @@ data:
   - DataStructure/Aizu/test_dsu_2d_2.cpp
   - DataStructure/Aizu/test_dsu_2d.cpp
   timestamp: '2026-12-04 11:09:38+07:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - DataStructure/Yosupo/Unit_test_dsu.test.cpp
 documentation_of: DataStructure/DSU/Dsu_2D.h
 layout: document
 redirect_from:

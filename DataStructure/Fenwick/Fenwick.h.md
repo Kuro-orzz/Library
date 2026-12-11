@@ -7,6 +7,9 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: DataStructure/Aizu/aizu_dsl_2_e_fenwick_range_add.test.cpp
+    title: DataStructure/Aizu/aizu_dsl_2_e_fenwick_range_add.test.cpp
+  - icon: ':heavy_check_mark:'
     path: DataStructure/Yosupo/Static_range_sum.test.cpp
     title: DataStructure/Yosupo/Static_range_sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -58,6 +61,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - DataStructure/Yosupo/Static_range_sum.test.cpp
+  - DataStructure/Aizu/aizu_dsl_2_e_fenwick_range_add.test.cpp
   - Tree/Yosupo/Vertex_add_subtree_sum.test.cpp
 documentation_of: DataStructure/Fenwick/Fenwick.h
 layout: document

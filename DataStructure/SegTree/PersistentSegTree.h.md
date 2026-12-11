@@ -11,10 +11,13 @@ data:
   - icon: ':warning:'
     path: DataStructure/Problem/PersistentSegTree2.cpp
     title: DataStructure/Problem/PersistentSegTree2.cpp
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_persistent_segtree.test.cpp
+    title: DataStructure/Yosupo/Unit_test_persistent_segtree.test.cpp
   _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://cses.fi/problemset/task/1737/
@@ -87,8 +90,9 @@ data:
   - DataStructure/Problem/PersistentSegTree1.cpp
   - DataStructure/Problem/PersistentSegTree2.cpp
   timestamp: '2026-12-04 11:09:38+07:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - DataStructure/Yosupo/Unit_test_persistent_segtree.test.cpp
 documentation_of: DataStructure/SegTree/PersistentSegTree.h
 layout: document
 redirect_from:

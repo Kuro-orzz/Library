@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/PersistentSegTree.h
     title: DataStructure/SegTree/PersistentSegTree.h
   - icon: ':heavy_check_mark:'

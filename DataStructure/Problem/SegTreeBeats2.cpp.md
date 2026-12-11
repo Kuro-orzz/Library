@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/SegTreeBeats2.h
     title: DataStructure/SegTree/SegTreeBeats2.h
   - icon: ':heavy_check_mark:'

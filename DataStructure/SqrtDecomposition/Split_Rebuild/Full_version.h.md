@@ -8,10 +8,13 @@ data:
   - icon: ':warning:'
     path: DataStructure/Problem/Sqrt_split_rebuild1.cpp
     title: DataStructure/Problem/Sqrt_split_rebuild1.cpp
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_sqrt_split_rebuild.test.cpp
+    title: DataStructure/Yosupo/Unit_test_sqrt_split_rebuild.test.cpp
   _isVerificationFailed: false
   _pathExtension: h
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://acm.math.spbu.ru/~sk1/mm/lections/mipt2016-sqrt/mipt-2016-burunduk1-sqrt.en.pdf
@@ -71,13 +74,13 @@ data:
     \             }\n                blocks[id].truncate(k);\n                ++it;\n\
     \                it = blockId.insert(it, newId);\n                return it -\
     \ blockId.begin();\n            }\n            curPos = curR + 1;\n        }\n\
-    \        return 0;\n    }\n\n    void insert(int i, int x) {\n        a[n++] =\
-    \ x;\n        int j = split(i);\n        int cur = ++cnt;\n        vector<int>\
-    \ v({x});\n        blocks[cur] = Block(v);\n        blockId.insert(blockId.begin()\
-    \ + j, cur);\n    }\n\n    void erase(int i) {\n        int j = split(i);\n  \
-    \      split(i + 1);\n        blockId.erase(blockId.begin() + j);\n    }\n\n \
-    \   void set(int l, int r, int x) {\n        l = split(l), r = split(r + 1);\n\
-    \        for (int i = l; i < r; i++) {\n            blocks[blockId[i]].assigned\
+    \        return 0;\n    }\n\n    void insert(int i, int x) {\n        int j =\
+    \ split(i);\n        n++;\n        int cur = ++cnt;\n        vector<int> v({x});\n\
+    \        blocks[cur] = Block(v);\n        blockId.insert(blockId.begin() + j,\
+    \ cur);\n    }\n\n    void erase(int i) {\n        int j = split(i);\n       \
+    \ split(i + 1);\n        blockId.erase(blockId.begin() + j);\n        n--;\n \
+    \   }\n\n    void set(int l, int r, int x) {\n        l = split(l), r = split(r\
+    \ + 1);\n        for (int i = l; i < r; i++) {\n            blocks[blockId[i]].assigned\
     \ = x;\n        }\n    }\n\n    ll sum(int l, int r) {\n        l = split(l),\
     \ r = split(r + 1);\n        ll res = 0;\n        for (int i = l; i < r; i++)\
     \ {\n            res += blocks[ blockId[i] ].getSum();\n        }\n        return\
@@ -136,13 +139,13 @@ data:
     \             }\n                blocks[id].truncate(k);\n                ++it;\n\
     \                it = blockId.insert(it, newId);\n                return it -\
     \ blockId.begin();\n            }\n            curPos = curR + 1;\n        }\n\
-    \        return 0;\n    }\n\n    void insert(int i, int x) {\n        a[n++] =\
-    \ x;\n        int j = split(i);\n        int cur = ++cnt;\n        vector<int>\
-    \ v({x});\n        blocks[cur] = Block(v);\n        blockId.insert(blockId.begin()\
-    \ + j, cur);\n    }\n\n    void erase(int i) {\n        int j = split(i);\n  \
-    \      split(i + 1);\n        blockId.erase(blockId.begin() + j);\n    }\n\n \
-    \   void set(int l, int r, int x) {\n        l = split(l), r = split(r + 1);\n\
-    \        for (int i = l; i < r; i++) {\n            blocks[blockId[i]].assigned\
+    \        return 0;\n    }\n\n    void insert(int i, int x) {\n        int j =\
+    \ split(i);\n        n++;\n        int cur = ++cnt;\n        vector<int> v({x});\n\
+    \        blocks[cur] = Block(v);\n        blockId.insert(blockId.begin() + j,\
+    \ cur);\n    }\n\n    void erase(int i) {\n        int j = split(i);\n       \
+    \ split(i + 1);\n        blockId.erase(blockId.begin() + j);\n        n--;\n \
+    \   }\n\n    void set(int l, int r, int x) {\n        l = split(l), r = split(r\
+    \ + 1);\n        for (int i = l; i < r; i++) {\n            blocks[blockId[i]].assigned\
     \ = x;\n        }\n    }\n\n    ll sum(int l, int r) {\n        l = split(l),\
     \ r = split(r + 1);\n        ll res = 0;\n        for (int i = l; i < r; i++)\
     \ {\n            res += blocks[ blockId[i] ].getSum();\n        }\n        return\
@@ -165,9 +168,10 @@ data:
   path: DataStructure/SqrtDecomposition/Split_Rebuild/Full_version.h
   requiredBy:
   - DataStructure/Problem/Sqrt_split_rebuild1.cpp
-  timestamp: '2026-12-04 11:09:38+07:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  timestamp: '2026-12-12 02:28:54+07:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - DataStructure/Yosupo/Unit_test_sqrt_split_rebuild.test.cpp
 documentation_of: DataStructure/SqrtDecomposition/Split_Rebuild/Full_version.h
 layout: document
 redirect_from:

@@ -17,7 +17,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: DataStructure/DSU/Dsu.h
     title: DataStructure/DSU/Dsu.h
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/DSU/Dsu_2D.h
     title: DataStructure/DSU/Dsu_2D.h
   - icon: ':heavy_check_mark:'
@@ -59,19 +59,19 @@ data:
   - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/Affline.h
     title: DataStructure/SegTree/Affline.h
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/LazySegTree.h
     title: DataStructure/SegTree/LazySegTree.h
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/PersistentSegTree.h
     title: DataStructure/SegTree/PersistentSegTree.h
   - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/SegTree.h
     title: DataStructure/SegTree/SegTree.h
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/SegTreeBeats1.h
     title: DataStructure/SegTree/SegTreeBeats1.h
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/SegTreeBeats2.h
     title: DataStructure/SegTree/SegTreeBeats2.h
   - icon: ':heavy_check_mark:'
@@ -80,13 +80,13 @@ data:
   - icon: ':heavy_check_mark:'
     path: DataStructure/SegTree/SparseSegTree.h
     title: DataStructure/SegTree/SparseSegTree.h
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SqrtDecomposition/Split_Rebuild/Full_version.h
     title: DataStructure/SqrtDecomposition/Split_Rebuild/Full_version.h
   - icon: ':heavy_check_mark:'
     path: DataStructure/SqrtDecomposition/Split_Rebuild/Simplified_version.h
     title: DataStructure/SqrtDecomposition/Split_Rebuild/Simplified_version.h
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: DataStructure/SqrtDecomposition/Sqrt.h
     title: DataStructure/SqrtDecomposition/Sqrt.h
   - icon: ':warning:'
@@ -283,8 +283,17 @@ data:
     path: Big_Integer/Yosupo/Unit_test_math.test.cpp
     title: Big_Integer/Yosupo/Unit_test_math.test.cpp
   - icon: ':heavy_check_mark:'
+    path: DataStructure/Aizu/aizu_dsl_1_a_union_find.test.cpp
+    title: DataStructure/Aizu/aizu_dsl_1_a_union_find.test.cpp
+  - icon: ':heavy_check_mark:'
     path: DataStructure/Aizu/aizu_dsl_1_b_weighted_dsu.test.cpp
     title: DataStructure/Aizu/aizu_dsl_1_b_weighted_dsu.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Aizu/aizu_dsl_2_e_fenwick_range_add.test.cpp
+    title: DataStructure/Aizu/aizu_dsl_2_e_fenwick_range_add.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Aizu/aizu_dsl_2_g_lazy_segtree.test.cpp
+    title: DataStructure/Aizu/aizu_dsl_2_g_lazy_segtree.test.cpp
   - icon: ':heavy_check_mark:'
     path: DataStructure/Yosupo/Associative_array.test.cpp
     title: DataStructure/Yosupo/Associative_array.test.cpp
@@ -297,6 +306,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: DataStructure/Yosupo/Point_add_range_sum.test.cpp
     title: DataStructure/Yosupo/Point_add_range_sum.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Point_add_range_sum_sqrt.test.cpp
+    title: DataStructure/Yosupo/Point_add_range_sum_sqrt.test.cpp
   - icon: ':heavy_check_mark:'
     path: DataStructure/Yosupo/Predecessor_problem.test.cpp
     title: DataStructure/Yosupo/Predecessor_problem.test.cpp
@@ -327,6 +339,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: DataStructure/Yosupo/Unionfind_with_potential.test.cpp
     title: DataStructure/Yosupo/Unionfind_with_potential.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_dsu.test.cpp
+    title: DataStructure/Yosupo/Unit_test_dsu.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_persistent_segtree.test.cpp
+    title: DataStructure/Yosupo/Unit_test_persistent_segtree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_segtree_beats1.test.cpp
+    title: DataStructure/Yosupo/Unit_test_segtree_beats1.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_segtree_beats2.test.cpp
+    title: DataStructure/Yosupo/Unit_test_segtree_beats2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: DataStructure/Yosupo/Unit_test_sqrt_split_rebuild.test.cpp
+    title: DataStructure/Yosupo/Unit_test_sqrt_split_rebuild.test.cpp
   - icon: ':heavy_check_mark:'
     path: Graph/Aizu/aizu_grl_1_a_dijkstra.test.cpp
     title: Graph/Aizu/aizu_grl_1_a_dijkstra.test.cpp
@@ -566,10 +593,15 @@ data:
   - Sample/A_plus_B.test.cpp
   - Sample/Many_A_plus_B.test.cpp
   - Sample/Many_A_plus_B_128bit.test.cpp
+  - DataStructure/Yosupo/Point_add_range_sum_sqrt.test.cpp
+  - DataStructure/Yosupo/Unit_test_segtree_beats2.test.cpp
   - DataStructure/Yosupo/Range_chmin_chmax_add_range_sum.test.cpp
   - DataStructure/Yosupo/Union_find.test.cpp
   - DataStructure/Yosupo/Range_affine_point_get.test.cpp
+  - DataStructure/Yosupo/Unit_test_sqrt_split_rebuild.test.cpp
+  - DataStructure/Yosupo/Unit_test_persistent_segtree.test.cpp
   - DataStructure/Yosupo/Static_range_sum.test.cpp
+  - DataStructure/Yosupo/Unit_test_dsu.test.cpp
   - DataStructure/Yosupo/Predecessor_problem.test.cpp
   - DataStructure/Yosupo/Range_reverse_range_sum.test.cpp
   - DataStructure/Yosupo/Range_affine_range_sum.test.cpp
@@ -580,7 +612,11 @@ data:
   - DataStructure/Yosupo/Double_end_priority_queue.test.cpp
   - DataStructure/Yosupo/Unionfind_with_potential.test.cpp
   - DataStructure/Yosupo/Static_RMQ.test.cpp
+  - DataStructure/Yosupo/Unit_test_segtree_beats1.test.cpp
+  - DataStructure/Aizu/aizu_dsl_2_e_fenwick_range_add.test.cpp
+  - DataStructure/Aizu/aizu_dsl_1_a_union_find.test.cpp
   - DataStructure/Aizu/aizu_dsl_1_b_weighted_dsu.test.cpp
+  - DataStructure/Aizu/aizu_dsl_2_g_lazy_segtree.test.cpp
   - Graph/Yosupo/Eulerian_trail_directed.test.cpp
   - Graph/Aizu/aizu_grl_6_b_minimum_cost_flow.test.cpp
   - Graph/Aizu/aizu_grl_2_a_minimum_spanning_tree.test.cpp
