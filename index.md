@@ -250,6 +250,9 @@ data:
       path: String/Kmp.h
       title: String/Kmp.h
     - icon: ':heavy_check_mark:'
+      path: String/Lyndon.h
+      title: String/Lyndon.h
+    - icon: ':heavy_check_mark:'
       path: String/Manacher.h
       title: String/Manacher.h
     - icon: ':warning:'
@@ -529,6 +532,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: String/Yosupo/Enumerate_Palindromes.test.cpp
       title: String/Yosupo/Enumerate_Palindromes.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: String/Yosupo/Lyndon_Factorization.test.cpp
+      title: String/Yosupo/Lyndon_Factorization.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: String/Yosupo/Unit_test_lyndon.test.cpp
+      title: String/Yosupo/Unit_test_lyndon.test.cpp
     - icon: ':heavy_check_mark:'
       path: String/Yosupo/Z_Algorithm.test.cpp
       title: String/Yosupo/Z_Algorithm.test.cpp

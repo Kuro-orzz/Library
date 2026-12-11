@@ -204,6 +204,9 @@ data:
     path: String/Kmp.h
     title: String/Kmp.h
   - icon: ':heavy_check_mark:'
+    path: String/Lyndon.h
+    title: String/Lyndon.h
+  - icon: ':heavy_check_mark:'
     path: String/Manacher.h
     title: String/Manacher.h
   - icon: ':warning:'
@@ -445,6 +448,12 @@ data:
     path: String/Yosupo/Enumerate_Palindromes.test.cpp
     title: String/Yosupo/Enumerate_Palindromes.test.cpp
   - icon: ':heavy_check_mark:'
+    path: String/Yosupo/Lyndon_Factorization.test.cpp
+    title: String/Yosupo/Lyndon_Factorization.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: String/Yosupo/Unit_test_lyndon.test.cpp
+    title: String/Yosupo/Unit_test_lyndon.test.cpp
+  - icon: ':heavy_check_mark:'
     path: String/Yosupo/Z_Algorithm.test.cpp
     title: String/Yosupo/Z_Algorithm.test.cpp
   - icon: ':heavy_check_mark:'
@@ -564,6 +573,7 @@ data:
   - Tree/Tree_diameter.h
   - Tree/Tree/BinaryLifting.h
   - Tree/Tree/Lca.h
+  - String/Lyndon.h
   - String/Trie/Trie.h
   - String/Trie/Trie_array_ver.h
   - String/Rolling_Hash.h
@@ -648,7 +658,9 @@ data:
   - Tree/Yosupo/Vertex_add_subtree_sum.test.cpp
   - Tree/Yosupo/Diameter_tree.test.cpp
   - String/Yosupo/Enumerate_Palindromes.test.cpp
+  - String/Yosupo/Lyndon_Factorization.test.cpp
   - String/Yosupo/Z_Algorithm.test.cpp
+  - String/Yosupo/Unit_test_lyndon.test.cpp
 documentation_of: template.h
 layout: document
 redirect_from:
