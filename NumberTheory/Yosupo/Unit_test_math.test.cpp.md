@@ -141,27 +141,39 @@ data:
     \     for (ll i = 1; i < p; i++) f[i] = f[i-1] * i % p;\n    }\n    ll res = 1;\n\
     \    while (n > 1) {\n        if ((n/p) % 2) res = p - res;\n        res = res\
     \ * f[n % p] % p;\n        n /= p;\n    }\n    return res;\n}\n#line 2 \"NumberTheory/Math/Misc.h\"\
-    \n\n\n// for both negative + positive val\nll GCD(ll a, ll b) {\n    a = llabs(a),\
-    \ b = llabs(b);\n    return (!b ? a : GCD(b, a % b));\n}\n// Binary GCD (Stein's\
-    \ algorithm)\n// ll GCD(ll a, ll b) {\n//     if (!a || !b) return a | b;\n//\
-    \     int shift = __builtin_ctzll(a | b);\n//     a >>= __builtin_ctzll(a);\n\
-    //     do {\n//         b >>= __builtin_ctzll(b);\n//         if (a > b)\n// \
-    \            swap(a, b);\n//         b -= a;\n//     } while (b);\n//     return\
-    \ a << shift;\n// }\nll LCM(ll a, ll b) { return (!a || !b) ? 0 : llabs(a / GCD(a,\
-    \ b) * b); }\n\n// Only positive\n// ll GCD(ll a, ll b) { return (!b ? a : GCD(b,\
-    \ a % b)); }\n// ll LCM(ll a, ll b) { return a / GCD(a, b) * b; }\n\n// logb(a)\n\
-    double log_base(ll a, ll b) { return log(a) / log(b); }\n\n// use for 2 <= BASE\
-    \ <= 36\nstring decimal_to_base(ll n, int BASE) {\n    if (!n) return \"0\";\n\
-    \    bool neg = (n < 0 ? 1 : 0);\n    n = llabs(n);\n    string num = \"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\
-    ;\n    string res;\n    while(n) {\n        res.push_back(num[n % BASE]);\n  \
-    \      n /= BASE;\n    }\n    if (neg) res += '-';\n    reverse(all(res));\n \
-    \   return res;\n}\n\n// any BASE to decimal\n// use ctype lib\nll convert_decimal(string\
-    \ s, int BASE) {\n    auto val = [&](char c) { c = toupper(c); return (isdigit(c)\
-    \ ? c-'0' : c-'A'+10); };\n    ll n = s.size(), p = 1, res = 0;\n    for (int\
-    \ i = n-1; i >= 0; i--) {\n        res += val(s[i]) * p;\n        p = p * BASE;\n\
-    \    }\n    return res;\n}\n#line 8 \"NumberTheory/Yosupo/Unit_test_math.test.cpp\"\
-    \n\nvoid solve() {\n    const int N = 200000;\n\n    // count_divisor vs sieve_count_divisors\n\
-    \    auto dv = sieve_count_divisors(N);\n    for (int n = 1; n <= N; n++) assert(count_divisor(n)\
+    \n\ntypedef unsigned long long ull;\n\n\n// for both negative + positive val\n\
+    ll GCD(ll a, ll b) {\n    a = llabs(a), b = llabs(b);\n    return (!b ? a : GCD(b,\
+    \ a % b));\n}\n// Binary GCD (Stein's algorithm)\n// ll GCD(ll a, ll b) {\n//\
+    \     if (!a || !b) return a | b;\n//     int shift = __builtin_ctzll(a | b);\n\
+    //     a >>= __builtin_ctzll(a);\n//     do {\n//         b >>= __builtin_ctzll(b);\n\
+    //         if (a > b)\n//             swap(a, b);\n//         b -= a;\n//    \
+    \ } while (b);\n//     return a << shift;\n// }\nll LCM(ll a, ll b) { return (!a\
+    \ || !b) ? 0 : llabs(a / GCD(a, b) * b); }\n\n// Only positive\n// ll GCD(ll a,\
+    \ ll b) { return (!b ? a : GCD(b, a % b)); }\n// ll LCM(ll a, ll b) { return a\
+    \ / GCD(a, b) * b; }\n\n// logb(a)\ndouble log_base(ll a, ll b) { return log(a)\
+    \ / log(b); }\n\n\n// Ver 1: S\u1ED1 \xE2m c\xF3 d\u1EA5u\n// use for 2 <= BASE\
+    \ <= 36\n// Vd: (-1, 16) -> \"-1\", (-255, 16) -> \"-FF\", (-5, 2) -> \"-101\"\
+    \nstring decimal_to_base_signed(ll n, int BASE) {\n    if (!n) return \"0\";\n\
+    \    bool neg = (n < 0);\n    ull u = neg ? 0ull - (ull)n : (ull)n;   // tr\xE1\
+    nh tr\xE0n s\u1ED1 khi n = LLONG_MIN\n    string num = \"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\
+    ;\n    string res;\n    while (u) {\n        res.push_back(num[u % BASE]);\n \
+    \       u /= BASE;\n    }\n    if (neg) res.push_back('-');\n    reverse(all(res));\n\
+    \    return res;\n}\n\n// Ver 2: S\u1ED1 \xE2m b\xF9 2 (two's complement)\n//\
+    \ use for 2 <= BASE <= 36, 1 <= BITS <= 64\n// Vd: (-1, 16) -> \"FFFFFFFF\", (-2,\
+    \ 16) -> \"FFFFFFFE\", (-1, 16, 64) -> \"FFFFFFFFFFFFFFFF\"\nstring decimal_to_base_twos(ll\
+    \ n, int BASE, int BITS = 32) {\n    ull u = (ull)n;                         \
+    \     // b\xF9 2 tr\xEAn 64 bit\n    if (BITS < 64) u &= (1ULL << BITS) - 1; \
+    \     // gi\u1EEF l\u1EA1i BITS bit th\u1EA5p (c\u1EA3 s\u1ED1 d\u01B0\u01A1ng\
+    \ l\u1EABn \xE2m)\n    if (!u) return \"0\";\n    string num = \"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\
+    ;\n    string res;\n    while (u) {\n        res.push_back(num[u % BASE]);\n \
+    \       u /= BASE;\n    }\n    reverse(all(res));\n    return res;\n}\n\n// any\
+    \ BASE to decimal\n// use ctype lib\nll convert_decimal(string s, int BASE) {\n\
+    \    auto val = [&](char c) { c = toupper(c); return (isdigit(c) ? c-'0' : c-'A'+10);\
+    \ };\n    ll n = s.size(), p = 1, res = 0;\n    for (int i = n-1; i >= 0; i--)\
+    \ {\n        res += val(s[i]) * p;\n        p = p * BASE;\n    }\n    return res;\n\
+    }\n#line 8 \"NumberTheory/Yosupo/Unit_test_math.test.cpp\"\n\nvoid solve() {\n\
+    \    const int N = 200000;\n\n    // count_divisor vs sieve_count_divisors\n \
+    \   auto dv = sieve_count_divisors(N);\n    for (int n = 1; n <= N; n++) assert(count_divisor(n)\
     \ == dv[n]);\n\n    // sum_of_divisor vs prefix sum of sieve_sum_divisors\n  \
     \  auto sd = sieve_sum_divisors(N);\n    ll acc = 0;\n    for (int n = 1; n <=\
     \ N; n++) {\n        acc = (acc + sd[n]) % MOD;\n        if (n % 4096 == 0 ||\
@@ -173,10 +185,37 @@ data:
     \ a++) for (ll b = -60; b <= 60; b++) {\n        ll g = GCD(a, b), l = LCM(a,\
     \ b);\n        if (a && b) {\n            assert(llabs(a) % g == 0 && llabs(b)\
     \ % g == 0);\n            assert(l == llabs(a * b) / g);\n        } else assert(l\
-    \ == 0);\n    }\n\n    // base conversion round trip\n    for (int base = 2; base\
-    \ <= 36; base++)\n        for (ll v = 0; v <= 3000; v++)\n            assert(convert_decimal(decimal_to_base(v,\
-    \ base), base) == v);\n\n    ll a, b; cin >> a >> b;\n    cout << a + b << '\\\
-    n';\n}\n"
+    \ == 0);\n    }\n\n    // ---------- \u0111\u1ED5i c\u01A1 s\u1ED1 ----------\n\
+    \    // tham chi\u1EBFu \u0111\u1ED9c l\u1EADp: h\u1EC7 10 b\u1EB1ng to_string,\
+    \ h\u1EC7 8 / 16 b\u1EB1ng ostream (oct / hex)\n    auto ref = [](ull x, int base)\
+    \ {\n        ostringstream os;\n        os << uppercase << (base == 16 ? hex :\
+    \ oct) << x;\n        return os.str();\n    };\n    mt19937_64 g(16);\n    vector<ll>\
+    \ vals = {0, 1, 7, 8, 15, 16, 255, 256, 1000000007, LLONG_MAX, LLONG_MIN, LLONG_MIN\
+    \ + 1};\n    for (int i = 0; i < 2000; i++) vals.push_back((ll)g() >> (g() % 64));\n\
+    \    for (ll v : vals) {\n        ull u = v < 0 ? 0ull - (ull)v : (ull)v;    \
+    \        // |v|, k\u1EC3 c\u1EA3 LLONG_MIN\n        string sign = v < 0 ? \"-\"\
+    \ : \"\";\n        // Ver 1: s\u1ED1 \xE2m c\xF3 d\u1EA5u\n        assert(decimal_to_base_signed(v,\
+    \ 10) == to_string(v));\n        assert(decimal_to_base_signed(v, 16) == sign\
+    \ + ref(u, 16));\n        assert(decimal_to_base_signed(v, 8) == sign + ref(u,\
+    \ 8));\n        // Ver 2: b\xF9 2 tr\xEAn 64 bit v\xE0 32 bit (m\u1EB7c \u0111\
+    \u1ECBnh)\n        assert(decimal_to_base_twos(v, 16, 64) == ref((ull)v, 16));\n\
+    \        assert(decimal_to_base_twos(v, 8, 64) == ref((ull)v, 8));\n        assert(decimal_to_base_twos(v,\
+    \ 16) == ref((ull)v & 0xFFFFFFFFull, 16));\n    }\n    // v\xED d\u1EE5 trong\
+    \ comment\n    assert(decimal_to_base_signed(-1, 16) == \"-1\" && decimal_to_base_signed(-255,\
+    \ 16) == \"-FF\");\n    assert(decimal_to_base_signed(-5, 2) == \"-101\");\n \
+    \   assert(decimal_to_base_twos(-1, 16) == \"FFFFFFFF\" && decimal_to_base_twos(-2,\
+    \ 16) == \"FFFFFFFE\");\n    assert(decimal_to_base_twos(-1, 16, 64) == \"FFFFFFFFFFFFFFFF\"\
+    \ && decimal_to_base_twos(-1, 2, 8) == \"11111111\");\n    // \u0111\u1ED5i sang\
+    \ c\u01A1 s\u1ED1 base r\u1ED3i \u0111\u1ED5i l\u1EA1i (convert_decimal ch\u1EC9\
+    \ \u0111\u1ECDc s\u1ED1 kh\xF4ng d\u1EA5u)\n    for (int base = 2; base <= 36;\
+    \ base++) {\n        for (ll v = 0; v <= 3000; v++) {\n            assert(convert_decimal(decimal_to_base_signed(v,\
+    \ base), base) == v);\n            assert(convert_decimal(decimal_to_base_twos(v,\
+    \ base), base) == v);\n        }\n        for (ll v = -3000; v < 0; v++) {\n \
+    \           assert(decimal_to_base_signed(v, base) == \"-\" + decimal_to_base_signed(-v,\
+    \ base));\n            assert(convert_decimal(decimal_to_base_twos(v, base), base)\
+    \ == v + (1LL << 32));        // b\xF9 2, 32 bit\n            assert(convert_decimal(decimal_to_base_twos(v,\
+    \ base, 16), base) == v + (1LL << 16));    // b\xF9 2, 16 bit\n        }\n   \
+    \ }\n\n    ll a, b; cin >> a >> b;\n    cout << a + b << '\\n';\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n\n#include \"\
     ../../template.h\"\n#include \"../Math/Divisors.h\"\n#include \"../Math/Factorial.h\"\
     \n#include \"../Math/Misc.h\"\n#include \"../Math/Sieve.h\"\n\nvoid solve() {\n\
@@ -193,10 +232,37 @@ data:
     \ a++) for (ll b = -60; b <= 60; b++) {\n        ll g = GCD(a, b), l = LCM(a,\
     \ b);\n        if (a && b) {\n            assert(llabs(a) % g == 0 && llabs(b)\
     \ % g == 0);\n            assert(l == llabs(a * b) / g);\n        } else assert(l\
-    \ == 0);\n    }\n\n    // base conversion round trip\n    for (int base = 2; base\
-    \ <= 36; base++)\n        for (ll v = 0; v <= 3000; v++)\n            assert(convert_decimal(decimal_to_base(v,\
-    \ base), base) == v);\n\n    ll a, b; cin >> a >> b;\n    cout << a + b << '\\\
-    n';\n}"
+    \ == 0);\n    }\n\n    // ---------- \u0111\u1ED5i c\u01A1 s\u1ED1 ----------\n\
+    \    // tham chi\u1EBFu \u0111\u1ED9c l\u1EADp: h\u1EC7 10 b\u1EB1ng to_string,\
+    \ h\u1EC7 8 / 16 b\u1EB1ng ostream (oct / hex)\n    auto ref = [](ull x, int base)\
+    \ {\n        ostringstream os;\n        os << uppercase << (base == 16 ? hex :\
+    \ oct) << x;\n        return os.str();\n    };\n    mt19937_64 g(16);\n    vector<ll>\
+    \ vals = {0, 1, 7, 8, 15, 16, 255, 256, 1000000007, LLONG_MAX, LLONG_MIN, LLONG_MIN\
+    \ + 1};\n    for (int i = 0; i < 2000; i++) vals.push_back((ll)g() >> (g() % 64));\n\
+    \    for (ll v : vals) {\n        ull u = v < 0 ? 0ull - (ull)v : (ull)v;    \
+    \        // |v|, k\u1EC3 c\u1EA3 LLONG_MIN\n        string sign = v < 0 ? \"-\"\
+    \ : \"\";\n        // Ver 1: s\u1ED1 \xE2m c\xF3 d\u1EA5u\n        assert(decimal_to_base_signed(v,\
+    \ 10) == to_string(v));\n        assert(decimal_to_base_signed(v, 16) == sign\
+    \ + ref(u, 16));\n        assert(decimal_to_base_signed(v, 8) == sign + ref(u,\
+    \ 8));\n        // Ver 2: b\xF9 2 tr\xEAn 64 bit v\xE0 32 bit (m\u1EB7c \u0111\
+    \u1ECBnh)\n        assert(decimal_to_base_twos(v, 16, 64) == ref((ull)v, 16));\n\
+    \        assert(decimal_to_base_twos(v, 8, 64) == ref((ull)v, 8));\n        assert(decimal_to_base_twos(v,\
+    \ 16) == ref((ull)v & 0xFFFFFFFFull, 16));\n    }\n    // v\xED d\u1EE5 trong\
+    \ comment\n    assert(decimal_to_base_signed(-1, 16) == \"-1\" && decimal_to_base_signed(-255,\
+    \ 16) == \"-FF\");\n    assert(decimal_to_base_signed(-5, 2) == \"-101\");\n \
+    \   assert(decimal_to_base_twos(-1, 16) == \"FFFFFFFF\" && decimal_to_base_twos(-2,\
+    \ 16) == \"FFFFFFFE\");\n    assert(decimal_to_base_twos(-1, 16, 64) == \"FFFFFFFFFFFFFFFF\"\
+    \ && decimal_to_base_twos(-1, 2, 8) == \"11111111\");\n    // \u0111\u1ED5i sang\
+    \ c\u01A1 s\u1ED1 base r\u1ED3i \u0111\u1ED5i l\u1EA1i (convert_decimal ch\u1EC9\
+    \ \u0111\u1ECDc s\u1ED1 kh\xF4ng d\u1EA5u)\n    for (int base = 2; base <= 36;\
+    \ base++) {\n        for (ll v = 0; v <= 3000; v++) {\n            assert(convert_decimal(decimal_to_base_signed(v,\
+    \ base), base) == v);\n            assert(convert_decimal(decimal_to_base_twos(v,\
+    \ base), base) == v);\n        }\n        for (ll v = -3000; v < 0; v++) {\n \
+    \           assert(decimal_to_base_signed(v, base) == \"-\" + decimal_to_base_signed(-v,\
+    \ base));\n            assert(convert_decimal(decimal_to_base_twos(v, base), base)\
+    \ == v + (1LL << 32));        // b\xF9 2, 32 bit\n            assert(convert_decimal(decimal_to_base_twos(v,\
+    \ base, 16), base) == v + (1LL << 16));    // b\xF9 2, 16 bit\n        }\n   \
+    \ }\n\n    ll a, b; cin >> a >> b;\n    cout << a + b << '\\n';\n}"
   dependsOn:
   - template.h
   - NumberTheory/Math/Divisors.h
@@ -208,7 +274,7 @@ data:
   isVerificationFile: true
   path: NumberTheory/Yosupo/Unit_test_math.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 11:09:38+07:00'
+  timestamp: '2026-12-16 00:55:47+07:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: NumberTheory/Yosupo/Unit_test_math.test.cpp
