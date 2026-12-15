@@ -1,5 +1,7 @@
 #include "../../template.h"
 
+typedef unsigned long long ull;
+
 
 // for both negative + positive val
 ll GCD(ll a, ll b) {
@@ -28,18 +30,38 @@ ll LCM(ll a, ll b) { return (!a || !b) ? 0 : llabs(a / GCD(a, b) * b); }
 // logb(a)
 double log_base(ll a, ll b) { return log(a) / log(b); }
 
+
+// Ver 1: Số âm có dấu
 // use for 2 <= BASE <= 36
-string decimal_to_base(ll n, int BASE) {
+// Vd: (-1, 16) -> "-1", (-255, 16) -> "-FF", (-5, 2) -> "-101"
+string decimal_to_base_signed(ll n, int BASE) {
     if (!n) return "0";
-    bool neg = (n < 0 ? 1 : 0);
-    n = llabs(n);
+    bool neg = (n < 0);
+    ull u = neg ? 0ull - (ull)n : (ull)n;   // tránh tràn số khi n = LLONG_MIN
     string num = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     string res;
-    while(n) {
-        res.push_back(num[n % BASE]);
-        n /= BASE;
+    while (u) {
+        res.push_back(num[u % BASE]);
+        u /= BASE;
     }
-    if (neg) res += '-';
+    if (neg) res.push_back('-');
+    reverse(all(res));
+    return res;
+}
+
+// Ver 2: Số âm bù 2 (two's complement)
+// use for 2 <= BASE <= 36, 1 <= BITS <= 64
+// Vd: (-1, 16) -> "FFFFFFFF", (-2, 16) -> "FFFFFFFE", (-1, 16, 64) -> "FFFFFFFFFFFFFFFF"
+string decimal_to_base_twos(ll n, int BASE, int BITS = 32) {
+    ull u = (ull)n;                              // bù 2 trên 64 bit
+    if (BITS < 64) u &= (1ULL << BITS) - 1;      // giữ lại BITS bit thấp (cả số dương lẫn âm)
+    if (!u) return "0";
+    string num = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    string res;
+    while (u) {
+        res.push_back(num[u % BASE]);
+        u /= BASE;
+    }
     reverse(all(res));
     return res;
 }
